@@ -1,4 +1,7 @@
+import { Suspense } from "react";
 import { AppSidebar } from "@/components/app-sidebar";
+import { UserMenu } from "@/components/user-menu";
+import { Skeleton } from "@/components/ui/skeleton";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Separator } from "@/components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
@@ -16,6 +19,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <Separator orientation="vertical" className="mx-1 h-5" />
           <div className="flex-1" />
           <ThemeToggle />
+          <Suspense fallback={<Skeleton className="h-8 w-32" />}>
+            <UserMenu />
+          </Suspense>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 p-4 md:p-8">{children}</main>
       </SidebarInset>

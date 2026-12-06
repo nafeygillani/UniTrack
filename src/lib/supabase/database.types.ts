@@ -1,0 +1,900 @@
+﻿export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "17.1"
+  }
+  public: {
+    Tables: {
+      admission_cycles: {
+        Row: {
+          academic_year: string
+          applicant_category: string
+          created_at: string
+          id: string
+          intake_label: string
+          is_current: boolean
+          programme_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          academic_year: string
+          applicant_category?: string
+          created_at?: string
+          id?: string
+          intake_label: string
+          is_current?: boolean
+          programme_id: string
+          updated_at?: string
+        }
+        Update: {
+          academic_year?: string
+          applicant_category?: string
+          created_at?: string
+          id?: string
+          intake_label?: string
+          is_current?: boolean
+          programme_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "admission_cycles_programme_id_fkey"
+            columns: ["programme_id"]
+            isOneToOne: false
+            referencedRelation: "programmes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      admission_facts: {
+        Row: {
+          admission_cycle_id: string
+          created_at: string
+          created_by: string | null
+          display_value: string | null
+          evidence_quote: string | null
+          field_key: string
+          id: string
+          note: string | null
+          retrieved_at: string | null
+          snapshot_id: string | null
+          source_id: string | null
+          status: Database["public"]["Enums"]["verification_status"]
+          superseded_at: string | null
+          superseded_by: string | null
+          value: Json | null
+          verified_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          admission_cycle_id: string
+          created_at?: string
+          created_by?: string | null
+          display_value?: string | null
+          evidence_quote?: string | null
+          field_key: string
+          id?: string
+          note?: string | null
+          retrieved_at?: string | null
+          snapshot_id?: string | null
+          source_id?: string | null
+          status: Database["public"]["Enums"]["verification_status"]
+          superseded_at?: string | null
+          superseded_by?: string | null
+          value?: Json | null
+          verified_at?: string | null
+        }
+        Update: {
+          admission_cycle_id?: string
+          created_at?: string
+          created_by?: string | null
+          display_value?: string | null
+          evidence_quote?: string | null
+          field_key?: string
+          id?: string
+          note?: string | null
+          retrieved_at?: string | null
+          snapshot_id?: string | null
+          source_id?: string | null
+          status?: Database["public"]["Enums"]["verification_status"]
+          superseded_at?: string | null
+          superseded_by?: string | null
+          value?: Json | null
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "admission_facts_admission_cycle_id_fkey"
+            columns: ["admission_cycle_id"]
+            isOneToOne: false
+            referencedRelation: "admission_cycles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "admission_facts_snapshot_id_fkey"
+            columns: ["snapshot_id"]
+            isOneToOne: false
+            referencedRelation: "source_snapshots"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "admission_facts_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "sources"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "admission_facts_superseded_by_fkey"
+            columns: ["superseded_by"]
+            isOneToOne: false
+            referencedRelation: "admission_facts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "admission_facts_superseded_by_fkey"
+            columns: ["superseded_by"]
+            isOneToOne: false
+            referencedRelation: "current_admission_facts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      change_history: {
+        Row: {
+          admission_cycle_id: string
+          detected_at: string
+          field_key: string
+          id: string
+          is_significant: boolean
+          new_fact_id: string | null
+          new_status: Database["public"]["Enums"]["verification_status"] | null
+          new_value: string | null
+          previous_fact_id: string | null
+          previous_status:
+            | Database["public"]["Enums"]["verification_status"]
+            | null
+          previous_value: string | null
+          source_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          admission_cycle_id: string
+          detected_at?: string
+          field_key: string
+          id?: string
+          is_significant?: boolean
+          new_fact_id?: string | null
+          new_status?: Database["public"]["Enums"]["verification_status"] | null
+          new_value?: string | null
+          previous_fact_id?: string | null
+          previous_status?:
+            | Database["public"]["Enums"]["verification_status"]
+            | null
+          previous_value?: string | null
+          source_id?: string | null
+        }
+        Update: {
+          admission_cycle_id?: string
+          detected_at?: string
+          field_key?: string
+          id?: string
+          is_significant?: boolean
+          new_fact_id?: string | null
+          new_status?: Database["public"]["Enums"]["verification_status"] | null
+          new_value?: string | null
+          previous_fact_id?: string | null
+          previous_status?:
+            | Database["public"]["Enums"]["verification_status"]
+            | null
+          previous_value?: string | null
+          source_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "change_history_admission_cycle_id_fkey"
+            columns: ["admission_cycle_id"]
+            isOneToOne: false
+            referencedRelation: "admission_cycles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "change_history_new_fact_id_fkey"
+            columns: ["new_fact_id"]
+            isOneToOne: false
+            referencedRelation: "admission_facts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "change_history_new_fact_id_fkey"
+            columns: ["new_fact_id"]
+            isOneToOne: false
+            referencedRelation: "current_admission_facts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "change_history_previous_fact_id_fkey"
+            columns: ["previous_fact_id"]
+            isOneToOne: false
+            referencedRelation: "admission_facts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "change_history_previous_fact_id_fkey"
+            columns: ["previous_fact_id"]
+            isOneToOne: false
+            referencedRelation: "current_admission_facts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "change_history_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      countries: {
+        Row: {
+          created_at: string
+          id: string
+          iso_code: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          iso_code: string
+          name: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          iso_code?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      monitoring_runs: {
+        Row: {
+          changes_detected: number
+          completed_at: string | null
+          content_changed: boolean | null
+          created_at: string
+          error_details: string | null
+          id: string
+          programme_id: string
+          source_id: string
+          started_at: string | null
+          status: Database["public"]["Enums"]["run_status"]
+          trigger: string
+        }
+        ComputedFields: never
+        Insert: {
+          changes_detected?: number
+          completed_at?: string | null
+          content_changed?: boolean | null
+          created_at?: string
+          error_details?: string | null
+          id?: string
+          programme_id: string
+          source_id: string
+          started_at?: string | null
+          status?: Database["public"]["Enums"]["run_status"]
+          trigger?: string
+        }
+        Update: {
+          changes_detected?: number
+          completed_at?: string | null
+          content_changed?: boolean | null
+          created_at?: string
+          error_details?: string | null
+          id?: string
+          programme_id?: string
+          source_id?: string
+          started_at?: string | null
+          status?: Database["public"]["Enums"]["run_status"]
+          trigger?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "monitoring_runs_programme_id_fkey"
+            columns: ["programme_id"]
+            isOneToOne: false
+            referencedRelation: "programmes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "monitoring_runs_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          nationality: string | null
+          residence_country: string | null
+          role: Database["public"]["Enums"]["user_role"]
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+          nationality?: string | null
+          residence_country?: string | null
+          role?: Database["public"]["Enums"]["user_role"]
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          nationality?: string | null
+          residence_country?: string | null
+          role?: Database["public"]["Enums"]["user_role"]
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      programmes: {
+        Row: {
+          campus: string | null
+          created_at: string
+          curriculum: string | null
+          degree_class: string | null
+          degree_level: string
+          degree_type: Database["public"]["Enums"]["degree_type"]
+          duration_text: string | null
+          ects_total: number | null
+          fields: string[]
+          id: string
+          is_fully_english: boolean | null
+          language: string
+          name: string
+          national_code: string | null
+          notes: string | null
+          official_url: string | null
+          slug: string
+          status: Database["public"]["Enums"]["programme_status"]
+          submitted_by: string | null
+          university_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          campus?: string | null
+          created_at?: string
+          curriculum?: string | null
+          degree_class?: string | null
+          degree_level?: string
+          degree_type?: Database["public"]["Enums"]["degree_type"]
+          duration_text?: string | null
+          ects_total?: number | null
+          fields?: string[]
+          id?: string
+          is_fully_english?: boolean | null
+          language?: string
+          name: string
+          national_code?: string | null
+          notes?: string | null
+          official_url?: string | null
+          slug: string
+          status?: Database["public"]["Enums"]["programme_status"]
+          submitted_by?: string | null
+          university_id: string
+          updated_at?: string
+        }
+        Update: {
+          campus?: string | null
+          created_at?: string
+          curriculum?: string | null
+          degree_class?: string | null
+          degree_level?: string
+          degree_type?: Database["public"]["Enums"]["degree_type"]
+          duration_text?: string | null
+          ects_total?: number | null
+          fields?: string[]
+          id?: string
+          is_fully_english?: boolean | null
+          language?: string
+          name?: string
+          national_code?: string | null
+          notes?: string | null
+          official_url?: string | null
+          slug?: string
+          status?: Database["public"]["Enums"]["programme_status"]
+          submitted_by?: string | null
+          university_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "programmes_university_id_fkey"
+            columns: ["university_id"]
+            isOneToOne: false
+            referencedRelation: "universities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      source_snapshots: {
+        Row: {
+          content_hash: string
+          content_text: string
+          fetch_method: string
+          fetched_at: string
+          http_status: number | null
+          id: string
+          source_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          content_hash: string
+          content_text: string
+          fetch_method?: string
+          fetched_at?: string
+          http_status?: number | null
+          id?: string
+          source_id: string
+        }
+        Update: {
+          content_hash?: string
+          content_text?: string
+          fetch_method?: string
+          fetched_at?: string
+          http_status?: number | null
+          id?: string
+          source_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "source_snapshots_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      sources: {
+        Row: {
+          content_hash: string | null
+          created_at: string
+          id: string
+          is_active: boolean
+          label: string | null
+          last_check_status: Database["public"]["Enums"]["check_status"]
+          last_checked_at: string | null
+          last_successful_check_at: string | null
+          programme_id: string
+          source_type: Database["public"]["Enums"]["source_type"]
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          content_hash?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          label?: string | null
+          last_check_status?: Database["public"]["Enums"]["check_status"]
+          last_checked_at?: string | null
+          last_successful_check_at?: string | null
+          programme_id: string
+          source_type?: Database["public"]["Enums"]["source_type"]
+          url: string
+        }
+        Update: {
+          content_hash?: string | null
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          label?: string | null
+          last_check_status?: Database["public"]["Enums"]["check_status"]
+          last_checked_at?: string | null
+          last_successful_check_at?: string | null
+          programme_id?: string
+          source_type?: Database["public"]["Enums"]["source_type"]
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sources_programme_id_fkey"
+            columns: ["programme_id"]
+            isOneToOne: false
+            referencedRelation: "programmes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      universities: {
+        Row: {
+          city: string | null
+          country_id: string
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          official_website: string | null
+          short_name: string | null
+          slug: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          city?: string | null
+          country_id: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          name: string
+          official_website?: string | null
+          short_name?: string | null
+          slug: string
+          updated_at?: string
+        }
+        Update: {
+          city?: string | null
+          country_id?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          official_website?: string | null
+          short_name?: string | null
+          slug?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "universities_country_id_fkey"
+            columns: ["country_id"]
+            isOneToOne: false
+            referencedRelation: "countries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_programmes: {
+        Row: {
+          added_at: string
+          id: string
+          notes: string | null
+          programme_id: string
+          tracking_status: Database["public"]["Enums"]["tracking_status"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          added_at?: string
+          id?: string
+          notes?: string | null
+          programme_id: string
+          tracking_status?: Database["public"]["Enums"]["tracking_status"]
+          user_id: string
+        }
+        Update: {
+          added_at?: string
+          id?: string
+          notes?: string | null
+          programme_id?: string
+          tracking_status?: Database["public"]["Enums"]["tracking_status"]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_programmes_programme_id_fkey"
+            columns: ["programme_id"]
+            isOneToOne: false
+            referencedRelation: "programmes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+    }
+    Views: {
+      current_admission_facts: {
+        Row: {
+          admission_cycle_id: string | null
+          created_at: string | null
+          created_by: string | null
+          display_value: string | null
+          evidence_quote: string | null
+          field_key: string | null
+          id: string | null
+          note: string | null
+          retrieved_at: string | null
+          snapshot_id: string | null
+          source_id: string | null
+          status: Database["public"]["Enums"]["verification_status"] | null
+          superseded_at: string | null
+          superseded_by: string | null
+          value: Json | null
+          verified_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          admission_cycle_id?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          display_value?: string | null
+          evidence_quote?: string | null
+          field_key?: string | null
+          id?: string | null
+          note?: string | null
+          retrieved_at?: string | null
+          snapshot_id?: string | null
+          source_id?: string | null
+          status?: Database["public"]["Enums"]["verification_status"] | null
+          superseded_at?: string | null
+          superseded_by?: string | null
+          value?: Json | null
+          verified_at?: string | null
+        }
+        Update: {
+          admission_cycle_id?: string | null
+          created_at?: string | null
+          created_by?: string | null
+          display_value?: string | null
+          evidence_quote?: string | null
+          field_key?: string | null
+          id?: string | null
+          note?: string | null
+          retrieved_at?: string | null
+          snapshot_id?: string | null
+          source_id?: string | null
+          status?: Database["public"]["Enums"]["verification_status"] | null
+          superseded_at?: string | null
+          superseded_by?: string | null
+          value?: Json | null
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "admission_facts_admission_cycle_id_fkey"
+            columns: ["admission_cycle_id"]
+            isOneToOne: false
+            referencedRelation: "admission_cycles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "admission_facts_snapshot_id_fkey"
+            columns: ["snapshot_id"]
+            isOneToOne: false
+            referencedRelation: "source_snapshots"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "admission_facts_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "sources"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "admission_facts_superseded_by_fkey"
+            columns: ["superseded_by"]
+            isOneToOne: false
+            referencedRelation: "admission_facts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "admission_facts_superseded_by_fkey"
+            columns: ["superseded_by"]
+            isOneToOne: false
+            referencedRelation: "current_admission_facts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+    }
+    Functions: {
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+    }
+    Enums: {
+      check_status: "PENDING" | "SUCCESS" | "FAILED"
+      degree_type:
+        | "MASTER_TWO_YEAR"
+        | "MASTER_ONE_YEAR"
+        | "PROFESSIONAL_MASTER"
+        | "OTHER"
+      programme_status: "UNVERIFIED" | "ACTIVE" | "NOT_OFFERED" | "DISCONTINUED"
+      run_status: "QUEUED" | "RUNNING" | "SUCCEEDED" | "FAILED"
+      source_type:
+        | "PROGRAMME_PAGE"
+        | "ADMISSIONS_PAGE"
+        | "ADMISSION_CALL"
+        | "APPLICATION_PORTAL"
+        | "INTERNATIONAL_PAGE"
+        | "FEES_PAGE"
+        | "FAQ"
+        | "OTHER"
+      tracking_status: "TRACKING" | "APPLIED" | "ARCHIVED"
+      user_role: "user" | "admin"
+      verification_status:
+        | "CONFIRMED"
+        | "ESTIMATED"
+        | "UNANNOUNCED"
+        | "UNVERIFIED"
+        | "FAILED_CHECK"
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  public: {
+    Enums: {
+      check_status: ["PENDING", "SUCCESS", "FAILED"],
+      degree_type: [
+        "MASTER_TWO_YEAR",
+        "MASTER_ONE_YEAR",
+        "PROFESSIONAL_MASTER",
+        "OTHER",
+      ],
+      programme_status: ["UNVERIFIED", "ACTIVE", "NOT_OFFERED", "DISCONTINUED"],
+      run_status: ["QUEUED", "RUNNING", "SUCCEEDED", "FAILED"],
+      source_type: [
+        "PROGRAMME_PAGE",
+        "ADMISSIONS_PAGE",
+        "ADMISSION_CALL",
+        "APPLICATION_PORTAL",
+        "INTERNATIONAL_PAGE",
+        "FEES_PAGE",
+        "FAQ",
+        "OTHER",
+      ],
+      tracking_status: ["TRACKING", "APPLIED", "ARCHIVED"],
+      user_role: ["user", "admin"],
+      verification_status: [
+        "CONFIRMED",
+        "ESTIMATED",
+        "UNANNOUNCED",
+        "UNVERIFIED",
+        "FAILED_CHECK",
+      ],
+    },
+  },
+} as const
