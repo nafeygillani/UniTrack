@@ -1,0 +1,614 @@
+{
+  "$comment": "Starting catalogue: researched December 2026 from official university pages. Everything is UNVERIFIED until the research agent confirms it from a source. Facts here come from third-party summaries and carry a note saying so.",
+  "countries": [
+    {
+      "iso_code": "DE",
+      "name": "Germany",
+      "intake_label": "Winter Semester {year}",
+      "universities": [
+        {
+          "slug": "utn",
+          "name": "University of Technology Nuremberg",
+          "short_name": "UTN",
+          "city": "Nuremberg",
+          "official_website": "https://www.utn.de/en/",
+          "sources": [
+            { "url": "https://www.utn.de/en/study/application-to-study/", "type": "ADMISSIONS_PAGE", "label": "Application to study" }
+          ],
+          "programmes": [
+            {
+              "slug": "ai-robotics",
+              "name": "Artificial Intelligence & Robotics",
+              "degree": "MSc",
+              "fields": ["Artificial Intelligence", "Robotics"],
+              "official_url": "https://www.utn.de/en/study/ai-robotics-en/",
+              "notes": "Direct application through UTN (no uni-assist noted on the application page; verify)."
+            }
+          ]
+        },
+        {
+          "slug": "btu-cottbus",
+          "name": "Brandenburg University of Technology Cottbus-Senftenberg",
+          "short_name": "BTU",
+          "city": "Cottbus",
+          "official_website": "https://www.b-tu.de/en/",
+          "programmes": [
+            {
+              "slug": "artificial-intelligence",
+              "name": "Artificial Intelligence",
+              "degree": "MSc",
+              "fields": ["Artificial Intelligence"],
+              "official_url": "https://www.b-tu.de/en/artificial-intelligence-ms",
+              "sources": [
+                { "url": "https://www.b-tu.de/en/artificial-intelligence-ms/faq", "type": "FAQ", "label": "Programme FAQ" }
+              ],
+              "notes": "International applications go through uni-assist (verify)."
+            }
+          ]
+        },
+        {
+          "slug": "bonn",
+          "name": "University of Bonn",
+          "short_name": "Bonn",
+          "city": "Bonn",
+          "official_website": "https://www.uni-bonn.de/en",
+          "sources": [
+            { "url": "https://www.informatik.uni-bonn.de/en/studies/master-programs/master-program-application", "type": "ADMISSIONS_PAGE", "label": "Master application (Computer Science dept.)" },
+            { "url": "https://www.informatik.uni-bonn.de/en/studies/examination-office/deadlines-at-a-glance", "type": "ADMISSIONS_PAGE", "label": "Deadlines at a glance" }
+          ],
+          "programmes": [
+            {
+              "slug": "artificial-intelligence",
+              "name": "Artificial Intelligence",
+              "degree": "MSc",
+              "fields": ["Artificial Intelligence", "Machine Learning"],
+              "official_url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/artificial-intelligence-msc",
+              "sources": [
+                { "url": "https://www.informatik.uni-bonn.de/en/studies/master-programs/master-artificial-intelligence", "type": "PROGRAMME_PAGE", "label": "Department programme page" }
+              ]
+            },
+            {
+              "slug": "computer-science",
+              "name": "Computer Science",
+              "degree": "MSc",
+              "fields": ["Computer Science"],
+              "official_url": "https://www.informatik.uni-bonn.de/en/studies/master-programs/master-computer-science"
+            }
+          ]
+        },
+        {
+          "slug": "hhu-duesseldorf",
+          "name": "Heinrich Heine University Düsseldorf",
+          "short_name": "HHU",
+          "city": "Düsseldorf",
+          "official_website": "https://www.hhu.de/en/",
+          "programmes": [
+            {
+              "slug": "ai-data-science",
+              "name": "Artificial Intelligence and Data Science",
+              "degree": "MSc",
+              "fields": ["Artificial Intelligence", "Data Science"],
+              "official_url": "https://www.hhu.de/en/studies/all-courses-of-study-at-heinrich-heine-university/course-information/artificial-intelligence-and-data-science-master",
+              "sources": [
+                { "url": "https://www.heicad.hhu.de/lehre/masters-programme-ai-and-data-science/application", "type": "ADMISSIONS_PAGE", "label": "Application" },
+                { "url": "https://www.heicad.hhu.de/lehre/masters-programme-ai-and-data-science/admission", "type": "ADMISSIONS_PAGE", "label": "Admission requirements" }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "tu-darmstadt",
+          "name": "Technical University of Darmstadt",
+          "short_name": "TU Darmstadt",
+          "city": "Darmstadt",
+          "official_website": "https://www.tu-darmstadt.de/index.en.jsp",
+          "sources": [
+            { "url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/internationale_studieninteressierte/bewerbung_und_zulassung_international/index.en.jsp", "type": "INTERNATIONAL_PAGE", "label": "Application and admission (international)" }
+          ],
+          "programmes": [
+            {
+              "slug": "ai-machine-learning",
+              "name": "Artificial Intelligence and Machine Learning",
+              "degree": "MSc",
+              "fields": ["Artificial Intelligence", "Machine Learning"],
+              "official_url": "https://www.tu-darmstadt.de/studieren/studieninteressierte/studienangebot_studiengaenge/studiengang_334592.en.jsp",
+              "sources": [
+                { "url": "https://www.informatik.tu-darmstadt.de/studium_fb20/im_studium/studiengaenge_liste/aim_msc.en.jsp", "type": "PROGRAMME_PAGE", "label": "Department programme page" }
+              ],
+              "notes": "Only one of AI & ML, Computer Science or IT Security can be applied for per admission period (verify)."
+            }
+          ]
+        },
+        {
+          "slug": "passau",
+          "name": "University of Passau",
+          "short_name": "Passau",
+          "city": "Passau",
+          "official_website": "https://www.uni-passau.de/en/",
+          "programmes": [
+            {
+              "slug": "ai-engineering",
+              "name": "AI Engineering",
+              "degree": "MSc",
+              "fields": ["Artificial Intelligence"],
+              "official_url": "https://www.uni-passau.de/en/msc-ai-eng",
+              "sources": [
+                { "url": "https://www.uni-passau.de/en/apply", "type": "ADMISSIONS_PAGE", "label": "How to apply" }
+              ],
+              "notes": "Reported to need about 120 ECTS of computer science or maths, a self-assessment form and a thesis abstract (verify)."
+            }
+          ]
+        },
+        {
+          "slug": "thws",
+          "name": "Technical University of Applied Sciences Würzburg-Schweinfurt",
+          "short_name": "THWS",
+          "city": "Würzburg",
+          "official_website": "https://www.thws.de/en/",
+          "programmes": [
+            {
+              "slug": "artificial-intelligence",
+              "name": "Artificial Intelligence",
+              "degree": "MSc",
+              "fields": ["Artificial Intelligence"],
+              "official_url": "https://www.thws.de/en/studies-at-thws/studying-at-thws/degree-programmes/artificial-intelligence/",
+              "sources": [
+                { "url": "https://mai.thws.de/en/prospective-students/application/", "type": "ADMISSIONS_PAGE", "label": "Application" },
+                { "url": "https://mai.thws.de/en/prospective-students/ai-programme-overview/", "type": "PROGRAMME_PAGE", "label": "Programme overview" }
+              ],
+              "notes": "Application page mentions 210 ECTS and a grade of 2.0 or better (German scale); check how a 4-year bachelor is counted."
+            }
+          ]
+        },
+        {
+          "slug": "deggendorf",
+          "name": "Deggendorf Institute of Technology",
+          "short_name": "DIT",
+          "city": "Deggendorf",
+          "official_website": "https://www.th-deg.de/en",
+          "sources": [
+            { "url": "https://www.th-deg.de/en/apply", "type": "ADMISSIONS_PAGE", "label": "How to apply" }
+          ],
+          "programmes": [
+            {
+              "slug": "ai-data-science",
+              "name": "Artificial Intelligence and Data Science",
+              "degree": "MSc",
+              "fields": ["Artificial Intelligence", "Data Science"],
+              "official_url": "https://th-deg.de/aid-m-en",
+              "notes": "The Deggendorf intake appears to be summer semester (applications 15 Oct–15 Nov, admission test, €60 fee). A winter start may run through the České Budějovice (USB) partner portal: https://www.prf.jcu.cz/en/admissions/admission-documents. Verify."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "iso_code": "IT",
+      "name": "Italy",
+      "intake_label": "Academic Year {year}",
+      "universities": [
+        {
+          "slug": "milano-bicocca",
+          "name": "University of Milano-Bicocca",
+          "short_name": "Milano-Bicocca",
+          "city": "Milan",
+          "official_website": "https://en.unimib.it/",
+          "programmes": [
+            {
+              "slug": "ai-science-technology",
+              "name": "Artificial Intelligence for Science and Technology",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-91",
+              "fields": ["Artificial Intelligence"],
+              "official_url": "https://en.unimib.it/graduate/artificial-intelligence",
+              "sources": [
+                { "url": "https://apply.unimib.it/en_GB/courses/course/72-artificial-intelligence-science-and-technology", "type": "APPLICATION_PORTAL", "label": "DreamApply course page" },
+                { "url": "https://www.unimib.it/sites/default/files/2026-03/AI4ST_ENG_26_27_0.pdf", "type": "ADMISSION_CALL", "label": "Admission call 2026/27 (PDF)" }
+              ],
+              "notes": "Joint degree with the University of Milan and the University of Pavia. The call sets minimum CGPA thresholds per country and requires English at B2."
+            }
+          ]
+        },
+        {
+          "slug": "unimore",
+          "name": "University of Modena and Reggio Emilia",
+          "short_name": "UniMORE",
+          "city": "Modena",
+          "official_website": "https://www.unimore.it/en",
+          "programmes": [
+            {
+              "slug": "ai-engineering",
+              "name": "Artificial Intelligence Engineering",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-32",
+              "national_code": "20-373",
+              "fields": ["Artificial Intelligence", "Computer Engineering"],
+              "official_url": "https://www.unimore.it/en/education/degree-programmes/artificial-intelligence-engineering",
+              "sources": [
+                { "url": "https://www.ingmo.unimore.it/en/education/corsi-di-laurea-magistrale-informazioni-generali/artificial-intelligence-engineering", "type": "PROGRAMME_PAGE", "label": "Department programme page" },
+                { "url": "https://www.unimore.it/en/university/calls/call-applications-and-results-international-masters-degree-programme-artificial-0", "type": "ADMISSION_CALL", "label": "Call for applications and results" }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "udine",
+          "name": "University of Udine",
+          "short_name": "Udine",
+          "city": "Udine",
+          "official_website": "https://www.uniud.it/en",
+          "programmes": [
+            {
+              "slug": "ai-cybersecurity",
+              "name": "Artificial Intelligence and Cybersecurity",
+              "degree": "Laurea Magistrale",
+              "fields": ["Artificial Intelligence", "Cybersecurity"],
+              "official_url": "https://www.uniud.it/en/education/offer/courses/scientific-area/mathematics-computer-sciences-multimedia-physics/master-degree-courses-graduate-120-ects/artificial-intelligence-and-cybersecurity"
+            }
+          ]
+        },
+        {
+          "slug": "padova",
+          "name": "University of Padua",
+          "short_name": "Padua",
+          "city": "Padua",
+          "official_website": "https://www.unipd.it/en/",
+          "sources": [
+            { "url": "https://www.unipd.it/en/corsi-laurea-magistrale-lingua-inglese", "type": "INTERNATIONAL_PAGE", "label": "Master's degrees taught in English" }
+          ],
+          "programmes": [
+            {
+              "slug": "computer-science",
+              "name": "Computer Science",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-18",
+              "curriculum": "Artificial Intelligence",
+              "fields": ["Computer Science", "Artificial Intelligence"],
+              "official_url": "https://www.unipd.it/en/corsi-di-laurea/computer-science",
+              "sources": [
+                { "url": "https://apply.unipd.it/courses/course/63-computer-science", "type": "APPLICATION_PORTAL", "label": "Apply@Unipd course page" }
+              ]
+            },
+            {
+              "slug": "data-science",
+              "name": "Data Science",
+              "degree": "Laurea Magistrale",
+              "fields": ["Data Science"],
+              "official_url": "https://www.unipd.it/en/corsi-di-laurea/data-science"
+            },
+            {
+              "slug": "ict-internet-multimedia",
+              "name": "ICT for Internet and Multimedia",
+              "degree": "Laurea Magistrale",
+              "fields": ["Computer Engineering", "Machine Learning"],
+              "official_url": "https://www.unipd.it/en/corsi-di-laurea/ict-internet-and-multimedia"
+            },
+            {
+              "slug": "computer-engineering",
+              "name": "Computer Engineering",
+              "degree": "Laurea Magistrale",
+              "fields": ["Computer Engineering"],
+              "official_url": "https://www.unipd.it/en/corsi-di-laurea/computer-engineering"
+            },
+            {
+              "slug": "cybersecurity",
+              "name": "Cybersecurity",
+              "degree": "Laurea Magistrale",
+              "fields": ["Cybersecurity"],
+              "official_url": "https://www.unipd.it/en/corsi-di-laurea/cybersecurity"
+            },
+            {
+              "slug": "physics-of-data",
+              "name": "Physics of Data",
+              "degree": "Laurea Magistrale",
+              "fields": ["Data Science", "Machine Learning"],
+              "official_url": "https://www.unipd.it/en/corsi-di-laurea/physics-data"
+            }
+          ]
+        },
+        {
+          "slug": "unical",
+          "name": "University of Calabria",
+          "short_name": "UniCal",
+          "city": "Rende",
+          "official_website": "https://www.unical.it/",
+          "sources": [
+            { "url": "https://www.unical.it/internazionale/intenational-students/unical-admission/", "type": "ADMISSIONS_PAGE", "label": "UnicalAdmission (non-EU master's)" },
+            { "url": "https://www.unical.it/media/medias/2026/Bando_Unicaladmission_Lauree_Magistrali_aa_26-27_ING.pdf", "type": "ADMISSION_CALL", "label": "UnicalAdmission call 2026/27 (PDF)" }
+          ],
+          "programmes": [
+            {
+              "slug": "ai-computer-science",
+              "name": "Artificial Intelligence and Computer Science",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-18",
+              "ects_total": 120,
+              "curriculum": "Data Science / Security curricula",
+              "fields": ["Artificial Intelligence", "Computer Science"],
+              "official_url": "https://www.unical.it/internazionale/intenational-students/artificial-intelligence-and-computer-science/",
+              "sources": [
+                { "url": "https://offertaformativa.unical.it/lm/cds/0814-artificial-intelligence-and-computer-science/brochure/", "type": "PROGRAMME_PAGE", "label": "Course brochure" }
+              ],
+              "notes": "For 2025/26 the catalogue listed 15 places for international students with 12 scholarships."
+            }
+          ]
+        },
+        {
+          "slug": "unito",
+          "name": "University of Turin",
+          "short_name": "UniTo",
+          "city": "Turin",
+          "official_website": "https://en.unito.it/",
+          "sources": [
+            { "url": "https://apply.unito.it/", "type": "APPLICATION_PORTAL", "label": "Apply@UniTo" }
+          ],
+          "programmes": [
+            {
+              "slug": "ai-hpc-technologies",
+              "name": "Artificial Intelligence and High Performance Computing Technologies",
+              "degree": "Laurea Magistrale",
+              "fields": ["Artificial Intelligence", "High Performance Computing"],
+              "official_url": "https://en.unito.it/studying-unito/programs/degree-programs/artificial-intelligence-and-high-performance-computing",
+              "sources": [
+                { "url": "https://apply.unito.it/en_GB/courses/course/709-artificial-intelligence-and-high-performance-computing-technologies", "type": "APPLICATION_PORTAL", "label": "Apply@UniTo course page" },
+                { "url": "https://www.aihpc.unito.it/", "type": "PROGRAMME_PAGE", "label": "Programme website" }
+              ],
+              "notes": "Apply@UniTo states that from 2027/28 it accepts at most four times as many applications as there are places (verify)."
+            },
+            {
+              "slug": "stochastics-data-science",
+              "name": "Stochastics and Data Science",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-40",
+              "fields": ["Data Science", "Statistics"],
+              "official_url": "https://www.master-sds.unito.it/",
+              "sources": [
+                { "url": "https://apply.unito.it/en_GB/courses/course/384-stochastics-and-data-science", "type": "APPLICATION_PORTAL", "label": "Apply@UniTo course page" },
+                { "url": "https://www.master-sds.unito.it/go/admissions", "type": "ADMISSIONS_PAGE", "label": "Admissions" }
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "unipi",
+          "name": "University of Pisa",
+          "short_name": "Pisa",
+          "city": "Pisa",
+          "official_website": "https://www.unipi.it/en/",
+          "sources": [
+            { "url": "https://www.unipi.it/en/education/registration/enrolment-and-registration/masters-degree-courses-second-level/pre-enrolment/", "type": "ADMISSIONS_PAGE", "label": "Pre-enrolment for 2027/28" }
+          ],
+          "programmes": [
+            {
+              "slug": "ai-data-engineering",
+              "name": "Artificial Intelligence and Data Engineering",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-32",
+              "fields": ["Artificial Intelligence", "Data Science", "Computer Engineering"],
+              "official_url": "https://www.unipi.it/en/education/courses/master-degree/artificial-intelligence-and-data-engineering-wai-lm-en/",
+              "sources": [
+                { "url": "https://computer.ing.unipi.it/en/masters-degree-in-artificial-intelligence-and-data-engineering/", "type": "PROGRAMME_PAGE", "label": "Department programme page" }
+              ],
+              "is_fully_english": false,
+              "notes": "Compulsory courses are in English; some electives and catch-up courses are only in Italian."
+            },
+            {
+              "slug": "computer-science",
+              "name": "Computer Science",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-18",
+              "fields": ["Computer Science", "Artificial Intelligence"],
+              "official_url": "https://www.unipi.it/en/education/courses/master-degree/computer-science-wif-lm-en/"
+            },
+            {
+              "slug": "computer-engineering",
+              "name": "Computer Engineering",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-32",
+              "fields": ["Computer Engineering"],
+              "official_url": "https://www.unipi.it/en/education/courses/master-degree/computer-engineering-wcn-lm-en/"
+            },
+            {
+              "slug": "data-science-business-informatics",
+              "name": "Data Science and Business Informatics",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-18/LM-DATA",
+              "fields": ["Data Science"],
+              "official_url": "https://www.unipi.it/en/education/courses/master-degree/data-science-and-business-informatics-wdb-lm-en/",
+              "sources": [
+                { "url": "https://didattica.di.unipi.it/en/master-programme-in-data-science-and-business-informatics/presentazione/description-wds/", "type": "PROGRAMME_PAGE", "label": "Department programme page" }
+              ]
+            }
+          ],
+          "facts": [
+            { "field_key": "application_deadline_non_eu", "display_value": "1 February 2027 (most English-taught master's)", "note": "From third-party summaries, not yet seen on an official page." }
+          ]
+        },
+        {
+          "slug": "polito",
+          "name": "Politecnico di Torino",
+          "short_name": "PoliTo",
+          "city": "Turin",
+          "official_website": "https://www.polito.it/en",
+          "sources": [
+            { "url": "https://www.polito.it/en/education/applying-studying-graduating/admissions-and-enrolment/master-s-degree-programmes", "type": "ADMISSIONS_PAGE", "label": "Admissions to master's degrees" }
+          ],
+          "programmes": [
+            {
+              "slug": "data-science-engineering",
+              "name": "Data Science and Engineering",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-32",
+              "fields": ["Data Science", "Machine Learning"],
+              "official_url": "https://www.polito.it/en/education/master-s-degree-programmes/data-science-and-engineering"
+            },
+            {
+              "slug": "computer-engineering",
+              "name": "Computer Engineering",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-32",
+              "curriculum": "Artificial Intelligence and Data Analytics",
+              "fields": ["Computer Engineering", "Artificial Intelligence"],
+              "official_url": "https://www.polito.it/en/education/master-s-degree-programmes/computer-engineering",
+              "language": "English / Italian",
+              "is_fully_english": false,
+              "notes": "Taught in Italian and English; check that the chosen track can be taken entirely in English."
+            }
+          ]
+        },
+        {
+          "slug": "unibo",
+          "name": "University of Bologna",
+          "short_name": "UniBo",
+          "city": "Bologna",
+          "official_website": "https://www.unibo.it/en",
+          "programmes": [
+            {
+              "slug": "artificial-intelligence",
+              "name": "Artificial Intelligence",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-18/LM-32",
+              "ects_total": 120,
+              "campus": "Bologna",
+              "fields": ["Artificial Intelligence", "Machine Learning"],
+              "official_url": "https://corsi.unibo.it/2cycle/artificial-intelligence",
+              "sources": [
+                { "url": "https://corsi.unibo.it/2cycle/artificial-intelligence/how-to-enrol", "type": "ADMISSIONS_PAGE", "label": "How to enrol" },
+                { "url": "https://corsi.unibo.it/s/3387/p/en/enrolling-new-2/call-for-admissions-2026-27.pdf/@@download/file/Call%20for%20admissions%202027-28.pdf", "type": "ADMISSION_CALL", "label": "Call for admissions 2027/28 (PDF)" }
+              ],
+              "notes": "The 2027/28 call has several intakes; the last intake for Artificial Intelligence is open to EU and EU-equivalent applicants only."
+            },
+            {
+              "slug": "computer-engineering",
+              "name": "Computer Engineering",
+              "degree": "Laurea Magistrale",
+              "campus": "Bologna",
+              "fields": ["Computer Engineering"],
+              "official_url": "https://corsi.unibo.it/2cycle/ComputerEngineering"
+            },
+            {
+              "slug": "computer-science-engineering",
+              "name": "Computer Science and Engineering",
+              "degree": "Laurea Magistrale",
+              "campus": "Cesena",
+              "fields": ["Computer Science", "Computer Engineering"],
+              "official_url": "https://corsi.unibo.it/2cycle/ComputerScienceEngineering",
+              "sources": [
+                { "url": "https://corsi.unibo.it/2cycle/ComputerScienceEngineering/how-to-enrol", "type": "ADMISSIONS_PAGE", "label": "How to enrol" }
+              ],
+              "language": "English / Italian",
+              "is_fully_english": false
+            }
+          ]
+        },
+        {
+          "slug": "sapienza",
+          "name": "Sapienza University of Rome",
+          "short_name": "Sapienza",
+          "city": "Rome",
+          "official_website": "https://www.uniroma1.it/en",
+          "description": "Two-year master's degrees only. Sapienza's one-year professional master (e.g. Data Intelligence and Decision Strategies) is a different qualification and is not listed here.",
+          "sources": [
+            { "url": "https://www.uniroma1.it/en/content/admission-two-year-masters-degree-programmes", "type": "ADMISSIONS_PAGE", "label": "Admission to two-year master's degrees" }
+          ],
+          "programmes": [
+            {
+              "slug": "artificial-intelligence",
+              "name": "Artificial Intelligence",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-32",
+              "national_code": "33513",
+              "fields": ["Artificial Intelligence"],
+              "official_url": "https://corsidilaurea.uniroma1.it/en/course/33513",
+              "notes": "Inter-university programme with Universitat Pompeu Fabra."
+            },
+            {
+              "slug": "ai-robotics",
+              "name": "Artificial Intelligence and Robotics",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-32",
+              "national_code": "33514",
+              "fields": ["Artificial Intelligence", "Robotics"],
+              "official_url": "https://corsidilaurea.uniroma1.it/en/course/33514"
+            },
+            {
+              "slug": "engineering-cs-ai",
+              "name": "Engineering in Computer Science and Artificial Intelligence",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-32",
+              "national_code": "33515",
+              "fields": ["Computer Engineering", "Artificial Intelligence"],
+              "official_url": "https://corsidilaurea.uniroma1.it/en/course/33515"
+            },
+            {
+              "slug": "data-science",
+              "name": "Data Science",
+              "degree": "Laurea Magistrale",
+              "national_code": "33519",
+              "fields": ["Data Science"],
+              "official_url": "https://corsidilaurea.uniroma1.it/en/course/33519"
+            },
+            {
+              "slug": "computer-science",
+              "name": "Computer Science",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-18",
+              "national_code": "33508",
+              "fields": ["Computer Science"],
+              "official_url": "https://corsidilaurea.uniroma1.it/en/course/33508"
+            },
+            {
+              "slug": "cybersecurity",
+              "name": "Cybersecurity",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-66",
+              "national_code": "33516",
+              "fields": ["Cybersecurity"],
+              "official_url": "https://corsidilaurea.uniroma1.it/en/course/33516"
+            }
+          ]
+        },
+        {
+          "slug": "polimi",
+          "name": "Politecnico di Milano",
+          "short_name": "PoliMi",
+          "city": "Milan",
+          "official_website": "https://www.polimi.it/en",
+          "sources": [
+            { "url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-magistrale", "type": "ADMISSIONS_PAGE", "label": "Admission to Laurea Magistrale" }
+          ],
+          "programmes": [
+            {
+              "slug": "computer-science-engineering",
+              "name": "Computer Science and Engineering",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-32",
+              "curriculum": "Artificial Intelligence study plan",
+              "campus": "Milano Leonardo",
+              "fields": ["Computer Science", "Artificial Intelligence"],
+              "official_url": "https://www.polimi.it/en/education/laurea-magistrale-programmes/programme-detail/computer-science-and-engineering"
+            },
+            {
+              "slug": "hpc-engineering",
+              "name": "High Performance Computing Engineering",
+              "degree": "Laurea Magistrale",
+              "degree_class": "LM-32",
+              "ects_total": 120,
+              "campus": "Milano Leonardo",
+              "fields": ["High Performance Computing", "Computer Engineering"],
+              "official_url": "https://www.polimi.it/en/education/laurea-magistrale-programmes/programme-detail/high-performance-computing-engineering",
+              "sources": [
+                { "url": "https://masterhpc.polimi.it/en/", "type": "PROGRAMME_PAGE", "label": "Programme website" }
+              ]
+            }
+          ],
+          "facts": [
+            { "field_key": "gpa_requirement", "display_value": "Pakistan: minimum CGPA 3.3/4.0; 4-year continuous bachelor's only", "note": "Widely reported rule for Pakistani degrees, not yet seen on an official page." },
+            { "field_key": "application_deadline_non_eu", "display_value": "1st call closes 1 Dec 2026; 2nd call 12 Jan – 25 Feb 2027", "note": "From a third-party summary, not yet seen on an official page." },
+            { "field_key": "application_fee", "display_value": "€50 (1st call), €150 later", "note": "From a third-party summary, not yet seen on an official page." }
+          ]
+        }
+      ]
+    }
+  ]
+}
