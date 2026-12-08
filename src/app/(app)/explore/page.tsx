@@ -1,5 +1,10 @@
-import { GlobeIcon } from "lucide-react";
+import { Suspense } from "react";
+import Link from "next/link";
+import { ChevronRightIcon, GlobeIcon } from "lucide-react";
 import { EmptyState, PageHeader } from "@/components/page-header";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { CardGridSkeleton } from "@/components/catalogue-skeletons";
+import { listCountries } from "@/lib/catalogue/queries";
 
 export const metadata = { title: "Explore" };
 
@@ -8,13 +13,48 @@ export default function ExplorePage() {
     <>
       <PageHeader
         title="Explore"
-        description="Browse countries, universities and individual programmes, then add the ones you want to track."
+        description="Pick a country, then a university, then the programmes you want to track."
       />
+      <Suspense fallback={<CardGridSkeleton count={2} />}>
+        <CountryGrid />
+      </Suspense>
+    </>
+  );
+}
+
+async function CountryGrid() {
+  const countries = await listCountries();
+  if (countries.length === 0) {
+    return (
       <EmptyState
         icon={GlobeIcon}
-        title="Catalogue not loaded yet"
-        description="The Germany and Italy catalogue will appear here once the database is connected."
+        title="No countries yet"
+        description="The catalogue is empty. An admin can load it with npm run db:seed."
       />
-    </>
+    );
+  }
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {countries.map((c) => (
+        <Link
+          key={c.isoCode}
+          href={`/explore/${c.isoCode.toLowerCase()}`}
+          className="group rounded-xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          <Card className="h-full transition-colors group-hover:bg-muted/50">
+            <CardHeader>
+              <CardTitle className="flex items-center justify-between">
+                {c.name}
+                <ChevronRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+              </CardTitle>
+              <CardDescription>
+                {c.universityCount} {c.universityCount === 1 ? "university" : "universities"} ·{" "}
+                {c.programmeCount} {c.programmeCount === 1 ? "programme" : "programmes"}
+              </CardDescription>
+            </CardHeader>
+          </Card>
+        </Link>
+      ))}
+    </div>
   );
 }

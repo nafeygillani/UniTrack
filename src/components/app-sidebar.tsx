@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -33,8 +34,6 @@ export const NAV_ITEMS = [
 ] as const;
 
 export function AppSidebar() {
-  const pathname = usePathname();
-
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
@@ -55,23 +54,37 @@ export function AppSidebar() {
       <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
-            <SidebarMenu>
-              {NAV_ITEMS.map((item) => (
-                <SidebarMenuItem key={item.href}>
-                  <SidebarMenuButton
-                    render={<Link href={item.href} />}
-                    isActive={isActivePath(pathname, item.href)}
-                    tooltip={item.label}
-                  >
-                    <item.icon />
-                    <span>{item.label}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
+            {/* The active item depends on the URL, which dynamic routes only know at
+                request time; the fallback renders the same menu without highlighting. */}
+            <Suspense fallback={<NavMenu pathname={null} />}>
+              <ActiveNavMenu />
+            </Suspense>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
     </Sidebar>
+  );
+}
+
+function ActiveNavMenu() {
+  return <NavMenu pathname={usePathname()} />;
+}
+
+function NavMenu({ pathname }: { pathname: string | null }) {
+  return (
+    <SidebarMenu>
+      {NAV_ITEMS.map((item) => (
+        <SidebarMenuItem key={item.href}>
+          <SidebarMenuButton
+            render={<Link href={item.href} />}
+            isActive={pathname !== null && isActivePath(pathname, item.href)}
+            tooltip={item.label}
+          >
+            <item.icon />
+            <span>{item.label}</span>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      ))}
+    </SidebarMenu>
   );
 }

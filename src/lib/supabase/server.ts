@@ -1,5 +1,6 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
+import { io } from "next/cache";
 import { cookies } from "next/headers";
 import type { Database } from "./database.types";
 import { supabasePublishableKey, supabaseUrl } from "./env";
@@ -10,6 +11,11 @@ import { supabasePublishableKey, supabaseUrl } from "./env";
  */
 export async function createClient() {
   const cookieStore = await cookies();
+  // Supabase checks token expiry against the clock (Date.now()) and talks to the
+  // network, so everything it returns is request-time data. io() tells Cache
+  // Components that, so runtime prefetches stop before the clock read instead of
+  // failing with "blocking-prerender-current-time".
+  await io();
 
   return createServerClient<Database>(supabaseUrl(), supabasePublishableKey(), {
     cookies: {
