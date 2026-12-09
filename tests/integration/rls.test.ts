@@ -208,6 +208,92 @@ describe("tracked programmes", () => {
   });
 });
 
+describe("reports", () => {
+  it("can be requested on demand by their owner, starting QUEUED", async () => {
+    const { data, error } = await a.client
+      .from("reports")
+      .insert({ kind: "PROGRAMME", scope_id: programmeId, title: "Test report" })
+      .select("user_id, status")
+      .single();
+    expect(error).toBeNull();
+    expect(data).toEqual({ user_id: a.id, status: "QUEUED" });
+  });
+
+  it("cannot be requested as a daily report, pre-filled, or for someone else", async () => {
+    const daily = await a.client.from("reports").insert({ kind: "DAILY", title: "Fake daily" });
+    expect(daily.error).not.toBeNull();
+
+    // Only kind, scope_id and title may be set by users.
+    const filled = await a.client.from("reports").insert({ kind: "TRACKER", title: "Fake", status: "COMPLETED" });
+    expect(filled.error).not.toBeNull();
+    const forB = await a.client.from("reports").insert({ kind: "TRACKER", title: "For B", user_id: b.id });
+    expect(forB.error).not.toBeNull();
+  });
+
+  it("are invisible to other users and cannot be deleted by them", async () => {
+    const seen = await b.client.from("reports").select("id").eq("user_id", a.id);
+    expect(seen.data).toEqual([]);
+    await b.client.from("reports").delete().eq("user_id", a.id);
+    const { data } = await admin.from("reports").select("id").eq("user_id", a.id);
+    expect(data).toHaveLength(1);
+  });
+
+  it("cannot be edited by their owner (only the worker writes results)", async () => {
+    const { error } = await a.client.from("reports").update({ status: "COMPLETED" }).eq("user_id", a.id);
+    expect(error).not.toBeNull();
+  });
+});
+
+describe("notifications", () => {
+  let notificationId = "";
+
+  beforeAll(async () => {
+    const { data, error } = await admin
+      .from("notifications")
+      .insert({ user_id: a.id, kind: "CHANGE", title: "Deadline changed", dedupe_key: `test-${run}` })
+      .select("id")
+      .single();
+    if (error) throw error;
+    notificationId = data.id;
+  });
+
+  it("are written by the worker only", async () => {
+    const { error } = await a.client
+      .from("notifications")
+      .insert({ user_id: a.id, kind: "CHANGE", title: "Self-made", dedupe_key: `self-${run}` });
+    expect(error).not.toBeNull();
+  });
+
+  it("can be marked read by their owner, but not otherwise edited", async () => {
+    const read = await a.client.from("notifications").update({ read_at: new Date().toISOString() }).eq("id", notificationId);
+    expect(read.error).toBeNull();
+    const retitle = await a.client.from("notifications").update({ title: "Changed" }).eq("id", notificationId);
+    expect(retitle.error).not.toBeNull();
+  });
+
+  it("hide email delivery details from their owner", async () => {
+    const visible = await a.client.from("notifications").select("id, title, read_at").eq("id", notificationId);
+    expect(visible.data).toHaveLength(1);
+    const hidden = await a.client.from("notifications").select("email_error").eq("id", notificationId);
+    expect(hidden.error).not.toBeNull();
+  });
+
+  it("are invisible to other users", async () => {
+    const { data } = await b.client.from("notifications").select("id").eq("id", notificationId);
+    expect(data).toEqual([]);
+    await b.client.from("notifications").update({ read_at: null }).eq("id", notificationId);
+    const after = await admin.from("notifications").select("read_at").eq("id", notificationId).single();
+    expect(after.data?.read_at).not.toBeNull();
+  });
+
+  it("are deduplicated per user and key", async () => {
+    const { error } = await admin
+      .from("notifications")
+      .insert({ user_id: a.id, kind: "CHANGE", title: "Again", dedupe_key: `test-${run}` });
+    expect(error?.code).toBe("23505");
+  });
+});
+
 describe("admin role", () => {
   it("unlocks catalogue writes", async () => {
     await admin.from("profiles").update({ role: "admin" }).eq("id", b.id);

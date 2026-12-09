@@ -343,10 +343,75 @@ export type Database = {
           },
         ]
       }
+      notifications: {
+        Row: {
+          body: string | null
+          created_at: string
+          dedupe_key: string
+          email_error: string | null
+          emailed_at: string | null
+          href: string | null
+          id: string
+          kind: Database["public"]["Enums"]["notification_kind"]
+          programme_id: string | null
+          read_at: string | null
+          report_id: string | null
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string | null
+          created_at?: string
+          dedupe_key: string
+          email_error?: string | null
+          emailed_at?: string | null
+          href?: string | null
+          id?: string
+          kind: Database["public"]["Enums"]["notification_kind"]
+          programme_id?: string | null
+          read_at?: string | null
+          report_id?: string | null
+          title: string
+          user_id: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          dedupe_key?: string
+          email_error?: string | null
+          emailed_at?: string | null
+          href?: string | null
+          id?: string
+          kind?: Database["public"]["Enums"]["notification_kind"]
+          programme_id?: string | null
+          read_at?: string | null
+          report_id?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_programme_id_fkey"
+            columns: ["programme_id"]
+            isOneToOne: false
+            referencedRelation: "programmes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_report_id_fkey"
+            columns: ["report_id"]
+            isOneToOne: false
+            referencedRelation: "reports"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
           email: string | null
+          email_notifications: boolean
           full_name: string | null
           id: string
           nationality: string | null
@@ -358,6 +423,7 @@ export type Database = {
         Insert: {
           created_at?: string
           email?: string | null
+          email_notifications?: boolean
           full_name?: string | null
           id: string
           nationality?: string | null
@@ -368,6 +434,7 @@ export type Database = {
         Update: {
           created_at?: string
           email?: string | null
+          email_notifications?: boolean
           full_name?: string | null
           id?: string
           nationality?: string | null
@@ -457,6 +524,61 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      reports: {
+        Row: {
+          completed_at: string | null
+          content: Json | null
+          created_at: string
+          error: string | null
+          id: string
+          kind: Database["public"]["Enums"]["report_kind"]
+          period_end: string | null
+          period_start: string | null
+          report_date: string | null
+          scope_id: string | null
+          started_at: string | null
+          status: Database["public"]["Enums"]["job_status"]
+          summary: string | null
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          content?: Json | null
+          created_at?: string
+          error?: string | null
+          id?: string
+          kind: Database["public"]["Enums"]["report_kind"]
+          period_end?: string | null
+          period_start?: string | null
+          report_date?: string | null
+          scope_id?: string | null
+          started_at?: string | null
+          status?: Database["public"]["Enums"]["job_status"]
+          summary?: string | null
+          title: string
+          user_id?: string
+        }
+        Update: {
+          completed_at?: string | null
+          content?: Json | null
+          created_at?: string
+          error?: string | null
+          id?: string
+          kind?: Database["public"]["Enums"]["report_kind"]
+          period_end?: string | null
+          period_start?: string | null
+          report_date?: string | null
+          scope_id?: string | null
+          started_at?: string | null
+          status?: Database["public"]["Enums"]["job_status"]
+          summary?: string | null
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       source_snapshots: {
         Row: {
@@ -769,7 +891,10 @@ export type Database = {
         | "MASTER_ONE_YEAR"
         | "PROFESSIONAL_MASTER"
         | "OTHER"
+      job_status: "QUEUED" | "RUNNING" | "COMPLETED" | "FAILED"
+      notification_kind: "CHANGE" | "DEADLINE" | "REPORT"
       programme_status: "UNVERIFIED" | "ACTIVE" | "NOT_OFFERED" | "DISCONTINUED"
+      report_kind: "DAILY" | "TRACKER" | "COUNTRY" | "UNIVERSITY" | "PROGRAMME"
       run_status: "QUEUED" | "RUNNING" | "SUCCEEDED" | "FAILED"
       source_type:
         | "PROGRAMME_PAGE"
@@ -922,7 +1047,10 @@ export const Constants = {
         "PROFESSIONAL_MASTER",
         "OTHER",
       ],
+      job_status: ["QUEUED", "RUNNING", "COMPLETED", "FAILED"],
+      notification_kind: ["CHANGE", "DEADLINE", "REPORT"],
       programme_status: ["UNVERIFIED", "ACTIVE", "NOT_OFFERED", "DISCONTINUED"],
+      report_kind: ["DAILY", "TRACKER", "COUNTRY", "UNIVERSITY", "PROGRAMME"],
       run_status: ["QUEUED", "RUNNING", "SUCCEEDED", "FAILED"],
       source_type: [
         "PROGRAMME_PAGE",

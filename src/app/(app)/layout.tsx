@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { AppSidebar } from "@/components/app-sidebar";
+import { NotificationBell } from "@/components/notification-bell";
 import { UserMenu } from "@/components/user-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -18,6 +19,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
           <SidebarTrigger className="-ml-1" />
           <Separator orientation="vertical" className="mx-1 h-5" />
           <div className="flex-1" />
+          <Suspense fallback={<Skeleton className="size-8" />}>
+            <NotificationBell />
+          </Suspense>
           <ThemeToggle />
           <Suspense fallback={<Skeleton className="h-8 w-32" />}>
             <UserMenu />

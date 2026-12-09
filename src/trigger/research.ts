@@ -2,6 +2,7 @@ import { logger, schedules, task } from "@trigger.dev/sdk";
 import { createDeepseekChat } from "../lib/ai/deepseek";
 import { researchSources, type SourceOutcome } from "../lib/research/pipeline";
 import { createServiceClient } from "../lib/research/service-client";
+import { dailyReports } from "./reports";
 
 export type ResearchPayload = {
   /** Programmes to check; all their active sources are read. */
@@ -105,6 +106,8 @@ export const dailyResearch = schedules.task({
       totals.factsChanged += run.output.factsChanged;
     }
     logger.info("Daily research finished", totals);
+    // Alerts and reports use whatever was checked, even if some universities failed.
+    await dailyReports.trigger(undefined, { idempotencyKey: `daily-reports-${new Date().toISOString().slice(0, 10)}` });
     // A whole university run failing (not just a page) is worth an alert.
     if (totals.runsFailed > 0) throw new Error(`${totals.runsFailed} of ${totals.universities} university runs failed`);
     return totals;

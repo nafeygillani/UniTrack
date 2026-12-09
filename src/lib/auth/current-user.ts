@@ -7,6 +7,7 @@ export type CurrentUser = {
   email: string | null;
   fullName: string | null;
   isAdmin: boolean;
+  emailNotifications: boolean;
 };
 
 /**
@@ -21,7 +22,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("email, full_name, role")
+    .select("email, full_name, role, email_notifications")
     .eq("id", userId)
     .maybeSingle();
 
@@ -30,5 +31,6 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     email: profile?.email ?? (claimsData.claims.email as string | undefined) ?? null,
     fullName: profile?.full_name ?? null,
     isAdmin: profile?.role === "admin",
+    emailNotifications: profile?.email_notifications ?? true,
   };
 });

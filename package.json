@@ -19,6 +19,7 @@
     "research:fetch": "tsx --env-file=.env.local scripts/fetch-page.mts",
     "research": "tsx --env-file=.env.local scripts/research.mts",
     "research:show": "tsx --env-file=.env.local scripts/show-facts.mts",
+    "reports": "tsx --env-file=.env.local scripts/reports.mts",
     "trigger:dev": "trigger dev",
     "trigger:deploy": "trigger deploy"
   },
