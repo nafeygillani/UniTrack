@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { ChevronRightIcon, GlobeIcon } from "lucide-react";
+import { ChevronRightIcon, GlobeIcon, PlusIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { EmptyState, PageHeader } from "@/components/page-header";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CardGridSkeleton } from "@/components/catalogue-skeletons";
@@ -14,6 +15,12 @@ export default function ExplorePage() {
       <PageHeader
         title="Explore"
         description="Pick a country, then a university, then the programmes you want to track."
+        actions={
+          <Button nativeButton={false} variant="outline" render={<Link href="/explore/add" />}>
+            <PlusIcon />
+            Add a programme
+          </Button>
+        }
       />
       <Suspense fallback={<CardGridSkeleton count={2} />}>
         <CountryGrid />
