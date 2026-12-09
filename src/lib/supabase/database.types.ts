@@ -1,4 +1,4 @@
-﻿export type Json =
+export type Json =
   | string
   | number
   | boolean
@@ -249,21 +249,27 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          is_verified: boolean
           iso_code: string
           name: string
+          submitted_by: string | null
         }
         ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
+          is_verified?: boolean
           iso_code: string
           name: string
+          submitted_by?: string | null
         }
         Update: {
           created_at?: string
           id?: string
+          is_verified?: boolean
           iso_code?: string
           name?: string
+          submitted_by?: string | null
         }
         Relationships: []
       }
@@ -271,41 +277,53 @@ export type Database = {
         Row: {
           changes_detected: number
           completed_at: string | null
+          completion_tokens: number
           content_changed: boolean | null
           created_at: string
           error_details: string | null
+          fetch_method: string | null
           id: string
           programme_id: string
+          prompt_tokens: number
           source_id: string
           started_at: string | null
           status: Database["public"]["Enums"]["run_status"]
+          summary: Json | null
           trigger: string
         }
         ComputedFields: never
         Insert: {
           changes_detected?: number
           completed_at?: string | null
+          completion_tokens?: number
           content_changed?: boolean | null
           created_at?: string
           error_details?: string | null
+          fetch_method?: string | null
           id?: string
           programme_id: string
+          prompt_tokens?: number
           source_id: string
           started_at?: string | null
           status?: Database["public"]["Enums"]["run_status"]
+          summary?: Json | null
           trigger?: string
         }
         Update: {
           changes_detected?: number
           completed_at?: string | null
+          completion_tokens?: number
           content_changed?: boolean | null
           created_at?: string
           error_details?: string | null
+          fetch_method?: string | null
           id?: string
           programme_id?: string
+          prompt_tokens?: number
           source_id?: string
           started_at?: string | null
           status?: Database["public"]["Enums"]["run_status"]
+          summary?: Json | null
           trigger?: string
         }
         Relationships: [
@@ -483,12 +501,16 @@ export type Database = {
         Row: {
           content_hash: string | null
           created_at: string
+          discovered_from: string | null
+          extractor_version: string | null
           id: string
           is_active: boolean
           label: string | null
           last_check_status: Database["public"]["Enums"]["check_status"]
           last_checked_at: string | null
+          last_error: string | null
           last_successful_check_at: string | null
+          origin: string
           programme_id: string
           source_type: Database["public"]["Enums"]["source_type"]
           url: string
@@ -497,12 +519,16 @@ export type Database = {
         Insert: {
           content_hash?: string | null
           created_at?: string
+          discovered_from?: string | null
+          extractor_version?: string | null
           id?: string
           is_active?: boolean
           label?: string | null
           last_check_status?: Database["public"]["Enums"]["check_status"]
           last_checked_at?: string | null
+          last_error?: string | null
           last_successful_check_at?: string | null
+          origin?: string
           programme_id: string
           source_type?: Database["public"]["Enums"]["source_type"]
           url: string
@@ -510,17 +536,28 @@ export type Database = {
         Update: {
           content_hash?: string | null
           created_at?: string
+          discovered_from?: string | null
+          extractor_version?: string | null
           id?: string
           is_active?: boolean
           label?: string | null
           last_check_status?: Database["public"]["Enums"]["check_status"]
           last_checked_at?: string | null
+          last_error?: string | null
           last_successful_check_at?: string | null
+          origin?: string
           programme_id?: string
           source_type?: Database["public"]["Enums"]["source_type"]
           url?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "sources_discovered_from_fkey"
+            columns: ["discovered_from"]
+            isOneToOne: false
+            referencedRelation: "sources"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "sources_programme_id_fkey"
             columns: ["programme_id"]
@@ -537,10 +574,12 @@ export type Database = {
           created_at: string
           description: string | null
           id: string
+          is_verified: boolean
           name: string
           official_website: string | null
           short_name: string | null
           slug: string
+          submitted_by: string | null
           updated_at: string
         }
         ComputedFields: never
@@ -550,10 +589,12 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          is_verified?: boolean
           name: string
           official_website?: string | null
           short_name?: string | null
           slug: string
+          submitted_by?: string | null
           updated_at?: string
         }
         Update: {
@@ -562,10 +603,12 @@ export type Database = {
           created_at?: string
           description?: string | null
           id?: string
+          is_verified?: boolean
           name?: string
           official_website?: string | null
           short_name?: string | null
           slug?: string
+          submitted_by?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -712,7 +755,12 @@ export type Database = {
       }
     }
     Functions: {
+      add_submitted_programme: { Args: { p: Json }; Returns: string }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      supersede_fact: {
+        Args: { p_fact: Json; p_old_id: string }
+        Returns: string
+      }
     }
     Enums: {
       check_status: "PENDING" | "SUCCESS" | "FAILED"

@@ -51,6 +51,8 @@ const ProgrammeSchema = z.object({
   official_url: z.url(),
   sources: z.array(SourceSchema).optional(),
   notes: z.string().optional(),
+  /** Overrides the country's intake label, e.g. "Summer Semester {spring_year}" for a summer-only programme. */
+  intake_label: z.string().includes("{").optional(),
 });
 
 const UniversitySchema = z.object({
@@ -77,6 +79,11 @@ const CatalogueSchema = z.object({
 });
 
 const data = CatalogueSchema.parse(catalogue);
+
+/** "{year}" → "2027/28"; "{spring_year}" → "2028" (a summer semester starts in spring of the second year). */
+function intakeLabel(template: string, year: string): string {
+  return template.replace("{year}", year).replace("{spring_year}", String(Number(year.slice(0, 4)) + 1));
+}
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const secret = process.env.SUPABASE_SECRET_KEY;
@@ -183,7 +190,7 @@ for (const country of data.countries) {
             [CURRENT_YEAR, PREVIOUS_YEAR].map((year) => ({
               programme_id: programmeId,
               academic_year: year,
-              intake_label: country.intake_label.replace("{year}", year),
+              intake_label: intakeLabel(p.intake_label ?? country.intake_label, year),
               applicant_category: "NON_EU",
               is_current: year === CURRENT_YEAR,
             })),

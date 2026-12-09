@@ -176,7 +176,8 @@
               "degree": "MSc",
               "fields": ["Artificial Intelligence", "Data Science"],
               "official_url": "https://th-deg.de/aid-m-en",
-              "notes": "The Deggendorf intake appears to be summer semester (applications 15 Oct–15 Nov, admission test, €60 fee). A winter start may run through the České Budějovice (USB) partner portal: https://www.prf.jcu.cz/en/admissions/admission-documents. Verify."
+              "notes": "Starts in the summer semester (March); tracked as the Summer Semester intake. A winter start through the České Budějovice (USB) partner university is not tracked.",
+              "intake_label": "Summer Semester {spring_year}"
             }
           ]
         }
@@ -237,6 +238,10 @@
           "short_name": "Udine",
           "city": "Udine",
           "official_website": "https://www.uniud.it/en",
+          "sources": [
+            { "url": "https://www.uniud.it/en/uniud-international/International_Students/ammissione-non-ue/prima-arrivo-ue/iscrizioni-con-titolo-di-studio-estero", "type": "ADMISSIONS_PAGE", "label": "Admission for non-EU applicants with a foreign degree" },
+            { "url": "https://www.uniud.it/en/uniud-international/International_Students/ammissione-non-ue/prima-arrivo-ue/documentazione/additional-notice-prospective-non-eu-students-2027_2028_eng.pdf/@@download/file/Additional%20Notice%20%20Prospective%20Non-EU%20Students%20%202027_2028_ENG.pdf", "type": "ADMISSION_CALL", "label": "Additional notice for non-EU applicants 2027/28" }
+          ],
           "programmes": [
             {
               "slug": "ai-cybersecurity",
@@ -376,7 +381,9 @@
           "city": "Pisa",
           "official_website": "https://www.unipi.it/en/",
           "sources": [
-            { "url": "https://www.unipi.it/en/education/registration/enrolment-and-registration/masters-degree-courses-second-level/pre-enrolment/", "type": "ADMISSIONS_PAGE", "label": "Pre-enrolment for 2027/28" }
+            { "url": "https://www.unipi.it/en/education/registration/enrolment-and-registration/masters-degree-courses-second-level/pre-enrolment/", "type": "ADMISSIONS_PAGE", "label": "Pre-enrolment for 2027/28" },
+            { "url": "https://www.unipi.it/en/education/registration/enrolment-and-registration/enrolment-for-international-students/masters-degree-held-in-english/", "type": "ADMISSIONS_PAGE", "label": "Master's degrees in English: non-EU applicants" },
+            { "url": "https://www.unipi.it/en/education/registration/enrolment-and-registration/masters-degree-courses-second-level/requirements/", "type": "ADMISSIONS_PAGE", "label": "Admission requirements" }
           ],
           "programmes": [
             {
@@ -575,7 +582,8 @@
           "city": "Milan",
           "official_website": "https://www.polimi.it/en",
           "sources": [
-            { "url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-magistrale", "type": "ADMISSIONS_PAGE", "label": "Admission to Laurea Magistrale" }
+            { "url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-magistrale", "type": "ADMISSIONS_PAGE", "label": "Admission to Laurea Magistrale" },
+            { "url": "https://www.polimi.it/en/prospective-students/how-to-apply/admission-to-laurea-magistrale/foreign-qualification/deadlines", "type": "ADMISSIONS_PAGE", "label": "Deadlines for students with a foreign qualification" }
           ],
           "programmes": [
             {
