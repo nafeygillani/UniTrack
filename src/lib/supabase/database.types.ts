@@ -14,6 +14,148 @@ export type Database = {
   }
   public: {
     Tables: {
+      academic_courses: {
+        Row: {
+          category: Database["public"]["Enums"]["course_category"]
+          category_confirmed: boolean
+          code: string | null
+          credits: number | null
+          grade: string | null
+          grade_points: number | null
+          id: string
+          lab_credits: number | null
+          name: string
+          position: number
+          profile_id: string
+          term: string | null
+          theory_credits: number | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: Database["public"]["Enums"]["course_category"]
+          category_confirmed?: boolean
+          code?: string | null
+          credits?: number | null
+          grade?: string | null
+          grade_points?: number | null
+          id?: string
+          lab_credits?: number | null
+          name: string
+          position: number
+          profile_id: string
+          term?: string | null
+          theory_credits?: number | null
+          user_id: string
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["course_category"]
+          category_confirmed?: boolean
+          code?: string | null
+          credits?: number | null
+          grade?: string | null
+          grade_points?: number | null
+          id?: string
+          lab_credits?: number | null
+          name?: string
+          position?: number
+          profile_id?: string
+          term?: string | null
+          theory_credits?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "academic_courses_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "academic_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "academic_courses_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      academic_profiles: {
+        Row: {
+          cgpa: number | null
+          completed_credit_hours: number | null
+          created_at: string
+          degree_duration_years: number | null
+          degree_name: string | null
+          ects_stated: number | null
+          ects_stated_source: string | null
+          grading_scale: number | null
+          graduation_date: string | null
+          graduation_status: string | null
+          id: string
+          is_current: boolean
+          notes: string | null
+          source_document_ids: string[]
+          total_credit_hours: number | null
+          university_country: string | null
+          university_name: string | null
+          user_id: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          cgpa?: number | null
+          completed_credit_hours?: number | null
+          created_at?: string
+          degree_duration_years?: number | null
+          degree_name?: string | null
+          ects_stated?: number | null
+          ects_stated_source?: string | null
+          grading_scale?: number | null
+          graduation_date?: string | null
+          graduation_status?: string | null
+          id?: string
+          is_current?: boolean
+          notes?: string | null
+          source_document_ids?: string[]
+          total_credit_hours?: number | null
+          university_country?: string | null
+          university_name?: string | null
+          user_id: string
+          version: number
+        }
+        Update: {
+          cgpa?: number | null
+          completed_credit_hours?: number | null
+          created_at?: string
+          degree_duration_years?: number | null
+          degree_name?: string | null
+          ects_stated?: number | null
+          ects_stated_source?: string | null
+          grading_scale?: number | null
+          graduation_date?: string | null
+          graduation_status?: string | null
+          id?: string
+          is_current?: boolean
+          notes?: string | null
+          source_document_ids?: string[]
+          total_credit_hours?: number | null
+          university_country?: string | null
+          university_name?: string | null
+          user_id?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "academic_profiles_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       admission_cycles: {
         Row: {
           academic_year: string
@@ -272,6 +414,74 @@ export type Database = {
           submitted_by?: string | null
         }
         Relationships: []
+      }
+      english_tests: {
+        Row: {
+          id: string
+          listening: number | null
+          overall: number | null
+          profile_id: string
+          reading: number | null
+          reference: string | null
+          source_document_id: string | null
+          speaking: number | null
+          test_date: string | null
+          test_type: Database["public"]["Enums"]["english_test_type"]
+          user_id: string
+          writing: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          listening?: number | null
+          overall?: number | null
+          profile_id: string
+          reading?: number | null
+          reference?: string | null
+          source_document_id?: string | null
+          speaking?: number | null
+          test_date?: string | null
+          test_type: Database["public"]["Enums"]["english_test_type"]
+          user_id: string
+          writing?: number | null
+        }
+        Update: {
+          id?: string
+          listening?: number | null
+          overall?: number | null
+          profile_id?: string
+          reading?: number | null
+          reference?: string | null
+          source_document_id?: string | null
+          speaking?: number | null
+          test_date?: string | null
+          test_type?: Database["public"]["Enums"]["english_test_type"]
+          user_id?: string
+          writing?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "english_tests_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "academic_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "english_tests_source_document_id_fkey"
+            columns: ["source_document_id"]
+            isOneToOne: false
+            referencedRelation: "user_documents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "english_tests_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       monitoring_runs: {
         Row: {
@@ -743,6 +953,63 @@ export type Database = {
           },
         ]
       }
+      user_documents: {
+        Row: {
+          extracted: Json | null
+          extracted_at: string | null
+          extraction_error: string | null
+          extraction_status: Database["public"]["Enums"]["extraction_status"]
+          file_name: string
+          id: string
+          kind: Database["public"]["Enums"]["document_kind"]
+          mime_type: string
+          reviewed_at: string | null
+          size_bytes: number
+          storage_path: string
+          uploaded_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          extracted?: Json | null
+          extracted_at?: string | null
+          extraction_error?: string | null
+          extraction_status?: Database["public"]["Enums"]["extraction_status"]
+          file_name: string
+          id?: string
+          kind: Database["public"]["Enums"]["document_kind"]
+          mime_type: string
+          reviewed_at?: string | null
+          size_bytes: number
+          storage_path: string
+          uploaded_at?: string
+          user_id?: string
+        }
+        Update: {
+          extracted?: Json | null
+          extracted_at?: string | null
+          extraction_error?: string | null
+          extraction_status?: Database["public"]["Enums"]["extraction_status"]
+          file_name?: string
+          id?: string
+          kind?: Database["public"]["Enums"]["document_kind"]
+          mime_type?: string
+          reviewed_at?: string | null
+          size_bytes?: number
+          storage_path?: string
+          uploaded_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_documents_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_programmes: {
         Row: {
           added_at: string
@@ -879,6 +1146,7 @@ export type Database = {
     Functions: {
       add_submitted_programme: { Args: { p: Json }; Returns: string }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      save_academic_profile: { Args: { p: Json }; Returns: string }
       supersede_fact: {
         Args: { p_fact: Json; p_old_id: string }
         Returns: string
@@ -886,11 +1154,51 @@ export type Database = {
     }
     Enums: {
       check_status: "PENDING" | "SUCCESS" | "FAILED"
+      course_category:
+        | "MATHEMATICS"
+        | "STATISTICS"
+        | "COMPUTER_SCIENCE"
+        | "PROGRAMMING"
+        | "DATA_SCIENCE_AI"
+        | "ELECTRICAL_ENGINEERING"
+        | "OTHER_ENGINEERING"
+        | "PHYSICS"
+        | "NATURAL_SCIENCES"
+        | "ECONOMICS_BUSINESS"
+        | "SOCIAL_SCIENCES_HUMANITIES"
+        | "LANGUAGES_COMMUNICATION"
+        | "PROJECT_THESIS"
+        | "OTHER"
       degree_type:
         | "MASTER_TWO_YEAR"
         | "MASTER_ONE_YEAR"
         | "PROFESSIONAL_MASTER"
         | "OTHER"
+      document_kind:
+        | "TRANSCRIPT"
+        | "DEGREE_CERTIFICATE"
+        | "ENGLISH_TEST"
+        | "MATRIC"
+        | "INTERMEDIATE"
+        | "CV"
+        | "RECOMMENDATION"
+        | "OTHER"
+      english_test_type:
+        | "IELTS"
+        | "TOEFL_IBT"
+        | "PTE"
+        | "DUOLINGO"
+        | "CAMBRIDGE"
+        | "MOI"
+        | "OTHER"
+      extraction_status:
+        | "NONE"
+        | "QUEUED"
+        | "RUNNING"
+        | "READY"
+        | "CONFIRMED"
+        | "DISMISSED"
+        | "FAILED"
       job_status: "QUEUED" | "RUNNING" | "COMPLETED" | "FAILED"
       notification_kind: "CHANGE" | "DEADLINE" | "REPORT"
       programme_status: "UNVERIFIED" | "ACTIVE" | "NOT_OFFERED" | "DISCONTINUED"
@@ -1041,11 +1349,55 @@ export const Constants = {
   public: {
     Enums: {
       check_status: ["PENDING", "SUCCESS", "FAILED"],
+      course_category: [
+        "MATHEMATICS",
+        "STATISTICS",
+        "COMPUTER_SCIENCE",
+        "PROGRAMMING",
+        "DATA_SCIENCE_AI",
+        "ELECTRICAL_ENGINEERING",
+        "OTHER_ENGINEERING",
+        "PHYSICS",
+        "NATURAL_SCIENCES",
+        "ECONOMICS_BUSINESS",
+        "SOCIAL_SCIENCES_HUMANITIES",
+        "LANGUAGES_COMMUNICATION",
+        "PROJECT_THESIS",
+        "OTHER",
+      ],
       degree_type: [
         "MASTER_TWO_YEAR",
         "MASTER_ONE_YEAR",
         "PROFESSIONAL_MASTER",
         "OTHER",
+      ],
+      document_kind: [
+        "TRANSCRIPT",
+        "DEGREE_CERTIFICATE",
+        "ENGLISH_TEST",
+        "MATRIC",
+        "INTERMEDIATE",
+        "CV",
+        "RECOMMENDATION",
+        "OTHER",
+      ],
+      english_test_type: [
+        "IELTS",
+        "TOEFL_IBT",
+        "PTE",
+        "DUOLINGO",
+        "CAMBRIDGE",
+        "MOI",
+        "OTHER",
+      ],
+      extraction_status: [
+        "NONE",
+        "QUEUED",
+        "RUNNING",
+        "READY",
+        "CONFIRMED",
+        "DISMISSED",
+        "FAILED",
       ],
       job_status: ["QUEUED", "RUNNING", "COMPLETED", "FAILED"],
       notification_kind: ["CHANGE", "DEADLINE", "REPORT"],

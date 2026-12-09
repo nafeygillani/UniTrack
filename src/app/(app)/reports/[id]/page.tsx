@@ -14,7 +14,7 @@ import { formatDate } from "@/lib/catalogue/facts";
 import { VERIFICATION_LABELS } from "@/lib/domain/verification";
 import { STATUS_ORDER, type ChangeLine, type FactLine, type ProgrammeSection, type ReportContent } from "@/lib/reports/content";
 import { getReport } from "@/lib/reports/queries";
-import { RefreshWhilePending } from "./refresh-while-pending";
+import { RefreshWhilePending } from "@/components/refresh-while-pending";
 
 export const metadata = { title: "Report" };
 
