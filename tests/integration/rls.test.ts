@@ -303,3 +303,113 @@ describe("admin role", () => {
     expect(error).toBeNull();
   });
 });
+
+describe("documents and academic profile", () => {
+  const pdf = new Blob(["%PDF-1.4 test"], { type: "application/pdf" });
+  let pathA = "";
+  let docA = "";
+
+  afterAll(async () => {
+    if (pathA) await admin.storage.from("documents").remove([pathA]);
+  });
+
+  it("lets users upload only into their own folder", async () => {
+    pathA = `${a.id}/${run}-transcript.pdf`;
+    const own = await a.client.storage.from("documents").upload(pathA, pdf, { contentType: "application/pdf" });
+    expect(own.error).toBeNull();
+    const other = await a.client.storage.from("documents").upload(`${b.id}/${run}-x.pdf`, pdf, { contentType: "application/pdf" });
+    expect(other.error).not.toBeNull();
+  });
+
+  it("rejects file types that are not PDF or images", async () => {
+    const html = new Blob(["<script>alert(1)</script>"], { type: "text/html" });
+    const { error } = await a.client.storage.from("documents").upload(`${a.id}/${run}-x.html`, html, { contentType: "text/html" });
+    expect(error).not.toBeNull();
+  });
+
+  it("keeps files private to their owner", async () => {
+    const own = await a.client.storage.from("documents").download(pathA);
+    expect(own.error).toBeNull();
+    const other = await b.client.storage.from("documents").download(pathA);
+    expect(other.error).not.toBeNull();
+    const signed = await b.client.storage.from("documents").createSignedUrl(pathA, 60);
+    expect(signed.error).not.toBeNull();
+    const anonymous = await anon.storage.from("documents").download(pathA);
+    expect(anonymous.error).not.toBeNull();
+  });
+
+  it("registers documents only in the owner's folder and never as extracted", async () => {
+    const row = { kind: "TRANSCRIPT" as const, file_name: "transcript.pdf", mime_type: "application/pdf", size_bytes: 13 };
+    const ok = await a.client.from("user_documents").insert({ ...row, storage_path: pathA, extraction_status: "QUEUED" }).select("id").single();
+    expect(ok.error).toBeNull();
+    docA = ok.data!.id;
+    const foreign = await a.client.from("user_documents").insert({ ...row, storage_path: `${b.id}/${run}-y.pdf` });
+    expect(foreign.error).not.toBeNull();
+    const preConfirmed = await a.client.from("user_documents").insert({ ...row, storage_path: `${a.id}/${run}-z.pdf`, extraction_status: "CONFIRMED" });
+    expect(preConfirmed.error).not.toBeNull();
+    const extracted = await a.client.from("user_documents").update({ extracted: { cgpa: 4 } } as never).eq("id", docA);
+    expect(extracted.error).not.toBeNull();
+  });
+
+  it("hides documents from other users", async () => {
+    const { data } = await b.client.from("user_documents").select("id").eq("id", docA);
+    expect(data).toEqual([]);
+    await b.client.from("user_documents").delete().eq("id", docA);
+    const still = await admin.from("user_documents").select("id").eq("id", docA);
+    expect(still.data).toHaveLength(1);
+  });
+
+  it("allows only dismissing a ready draft", async () => {
+    const queued = await a.client.from("user_documents").update({ extraction_status: "DISMISSED" }).eq("id", docA).select("id");
+    expect(queued.data).toEqual([]);
+    await admin.from("user_documents").update({ extraction_status: "READY", extracted: { cgpa: 3.2 } }).eq("id", docA);
+    // Confirming directly is refused (policy check fails); only the RPC confirms.
+    await a.client.from("user_documents").update({ extraction_status: "CONFIRMED" }).eq("id", docA);
+    expect((await admin.from("user_documents").select("extraction_status").eq("id", docA).single()).data?.extraction_status).toBe("READY");
+  });
+
+  it("saves a profile only through the RPC, as a new current version", async () => {
+    const direct = await a.client.from("academic_profiles").insert({ user_id: a.id, version: 1 } as never);
+    expect(direct.error).not.toBeNull();
+
+    const payload = {
+      degree_name: "BS Computer Science",
+      cgpa: 3.2,
+      grading_scale: 4,
+      source_document_ids: [docA],
+      courses: [{ name: "Calculus I", credits: 3, grade: "A", category: "MATHEMATICS", category_confirmed: true }],
+      english_tests: [{ test_type: "IELTS", overall: 7, source_document_id: docA }],
+    };
+    const first = await a.client.rpc("save_academic_profile", { p: payload });
+    expect(first.error).toBeNull();
+    const second = await a.client.rpc("save_academic_profile", { p: { ...payload, cgpa: 3.3 } });
+    expect(second.error).toBeNull();
+
+    const { data: versions } = await a.client.from("academic_profiles").select("version, is_current, cgpa").order("version");
+    expect(versions).toEqual([
+      { version: 1, is_current: false, cgpa: 3.2 },
+      { version: 2, is_current: true, cgpa: 3.3 },
+    ]);
+    const courses = await a.client.from("academic_courses").select("name, category").eq("profile_id", second.data!);
+    expect(courses.data).toEqual([{ name: "Calculus I", category: "MATHEMATICS" }]);
+    const doc = await admin.from("user_documents").select("extraction_status").eq("id", docA).single();
+    expect(doc.data?.extraction_status).toBe("CONFIRMED");
+
+    const other = await b.client.from("academic_profiles").select("id");
+    expect(other.data).toEqual([]);
+    const otherCourses = await b.client.from("academic_courses").select("id").eq("profile_id", second.data!);
+    expect(otherCourses.data).toEqual([]);
+  });
+
+  it("ignores another user's documents cited in the RPC", async () => {
+    const id = await b.client.rpc("save_academic_profile", { p: { degree_name: "X", source_document_ids: [docA] } });
+    expect(id.error).toBeNull();
+    const row = await admin.from("academic_profiles").select("source_document_ids").eq("id", id.data!).single();
+    expect(row.data?.source_document_ids).toEqual([]);
+  });
+
+  it("rejects a CGPA above the grading scale", async () => {
+    const { error } = await a.client.rpc("save_academic_profile", { p: { cgpa: 4.5, grading_scale: 4 } });
+    expect(error).not.toBeNull();
+  });
+});
