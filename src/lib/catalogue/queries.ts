@@ -63,6 +63,7 @@ async function trackedProgrammeIds(programmeIds: string[]): Promise<Map<string, 
 export type CountrySummary = {
   isoCode: string;
   name: string;
+  isVerified: boolean;
   universityCount: number;
   programmeCount: number;
 };
@@ -71,12 +72,13 @@ export const listCountries = cache(async (): Promise<CountrySummary[]> => {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("countries")
-    .select("iso_code, name, universities(id, programmes(count))")
+    .select("iso_code, name, is_verified, universities(id, programmes(count))")
     .order("name");
   if (error) fail("countries", error);
   return data.map((c) => ({
     isoCode: c.iso_code,
     name: c.name,
+    isVerified: c.is_verified,
     universityCount: c.universities.length,
     programmeCount: c.universities.reduce((sum, u) => sum + (u.programmes[0]?.count ?? 0), 0),
   }));
@@ -87,6 +89,7 @@ export type UniversitySummary = {
   name: string;
   shortName: string | null;
   city: string | null;
+  isVerified: boolean;
   programmeCount: number;
   programmeNames: string[];
 };
@@ -95,7 +98,7 @@ export const getCountryWithUniversities = cache(async (isoCode: string) => {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("countries")
-    .select("iso_code, name, universities(slug, name, short_name, city, programmes(name))")
+    .select("iso_code, name, is_verified, universities(slug, name, short_name, city, is_verified, programmes(name))")
     .eq("iso_code", isoCode.toUpperCase())
     .maybeSingle();
   if (error) fail("country", error);
@@ -106,11 +109,12 @@ export const getCountryWithUniversities = cache(async (isoCode: string) => {
       name: u.name,
       shortName: u.short_name,
       city: u.city,
+      isVerified: u.is_verified,
       programmeCount: u.programmes.length,
       programmeNames: u.programmes.map((p) => p.name).sort(),
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
-  return { isoCode: data.iso_code, name: data.name, universities };
+  return { isoCode: data.iso_code, name: data.name, isVerified: data.is_verified, universities };
 });
 
 export type ProgrammeSummary = {
@@ -133,7 +137,7 @@ export const getUniversityWithProgrammes = cache(async (isoCode: string, univers
   const { data, error } = await supabase
     .from("universities")
     .select(
-      "id, slug, name, short_name, city, official_website, description, country:countries!inner(iso_code, name), programmes(id, slug, name, curriculum, degree_class, national_code, campus, language, is_fully_english, fields, status)",
+      "id, slug, name, short_name, city, official_website, description, is_verified, country:countries!inner(iso_code, name), programmes(id, slug, name, curriculum, degree_class, national_code, campus, language, is_fully_english, fields, status)",
     )
     .eq("slug", universitySlug)
     .eq("country.iso_code", isoCode.toUpperCase())
@@ -166,6 +170,7 @@ export const getUniversityWithProgrammes = cache(async (isoCode: string, univers
     city: data.city,
     officialWebsite: data.official_website,
     description: data.description,
+    isVerified: data.is_verified,
     country: { isoCode: data.country.iso_code, name: data.country.name },
     programmes,
   };

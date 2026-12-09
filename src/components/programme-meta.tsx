@@ -1,4 +1,5 @@
 import { Badge } from "@/components/ui/badge";
+import { UNVERIFIED_TITLES, UnverifiedBadge } from "@/components/unverified-badge";
 
 /** Compact facts about a programme's identity (not admission data). */
 export function ProgrammeMeta({
@@ -28,15 +29,7 @@ export function ProgrammeMeta({
           {isFullyEnglish === false ? " (partly)" : ""}
         </Badge>
         {campus ? <Badge variant="outline">{campus}</Badge> : null}
-        {status === "UNVERIFIED" ? (
-          <Badge
-            variant="outline"
-            className="border-dashed border-orange-400 text-orange-700 dark:text-orange-300"
-            title="Listed from the official website but not yet checked by the research agent."
-          >
-            Listing not verified
-          </Badge>
-        ) : null}
+        {status === "UNVERIFIED" ? <UnverifiedBadge label="Listing not verified" title={UNVERIFIED_TITLES.programme} /> : null}
       </div>
       {fields.length > 0 ? (
         <p className="text-xs text-muted-foreground">{fields.join(" · ")}</p>

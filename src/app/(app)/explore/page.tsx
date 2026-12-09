@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState, PageHeader } from "@/components/page-header";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CardGridSkeleton } from "@/components/catalogue-skeletons";
+import { UNVERIFIED_TITLES, UnverifiedBadge } from "@/components/unverified-badge";
 import { listCountries } from "@/lib/catalogue/queries";
 
 export const metadata = { title: "Explore" };
@@ -50,8 +51,11 @@ async function CountryGrid() {
         >
           <Card className="h-full transition-colors group-hover:bg-muted/50">
             <CardHeader>
-              <CardTitle className="flex items-center justify-between">
-                {c.name}
+              <CardTitle className="flex items-center justify-between gap-2">
+                <span className="flex flex-wrap items-center gap-2">
+                  {c.name}
+                  {c.isVerified ? null : <UnverifiedBadge title={UNVERIFIED_TITLES.country} />}
+                </span>
                 <ChevronRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
               </CardTitle>
               <CardDescription>
