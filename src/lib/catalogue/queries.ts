@@ -4,6 +4,9 @@ import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/lib/supabase/database.types";
 import { HEADLINE_FACT_KEY } from "@/lib/domain/fact-keys";
 import type { FactView } from "./facts";
+import { programmeHref } from "./href";
+
+export { programmeHref };
 
 /*
  * Catalogue reads. All go through the user's Supabase session, so RLS applies
@@ -308,9 +311,6 @@ export type TrackedProgramme = {
   lastCheckedAt: string | null;
 };
 
-export function programmeHref(isoCode: string, universitySlug: string, programmeSlug: string): string {
-  return `/explore/${isoCode.toLowerCase()}/${universitySlug}/${programmeSlug}`;
-}
 
 export const listTrackedProgrammes = cache(async (): Promise<TrackedProgramme[]> => {
   const supabase = await createClient();
