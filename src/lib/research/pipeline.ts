@@ -7,6 +7,7 @@ import { fetchPage, type FetchResult } from "./fetch-page";
 import { candidateLinks, canonicalUrl } from "./links";
 import { contentHash } from "./normalize";
 import { quoteAppearsIn } from "./quote";
+import { isOwnPage, pageNamesProgramme } from "./verify";
 
 type Db = SupabaseClient<Database>;
 type FactStatus = CandidateFact["status"];
@@ -45,8 +46,8 @@ export type SourceOutcome = {
 const SOURCE_SELECT = `
   id, url, label, source_type, origin, content_hash, extractor_version, is_active,
   programme:programmes!inner (
-    id, name, degree_class, degree_type,
-    university:universities!inner ( name, official_website, country:countries!inner ( iso_code, name ) ),
+    id, name, degree_class, degree_type, status, official_url,
+    university:universities!inner ( id, name, official_website, is_verified, country:countries!inner ( id, iso_code, name, is_verified ) ),
     cycles:admission_cycles ( id, academic_year, intake_label, is_current )
   )
 `;
@@ -65,7 +66,15 @@ type SourceRow = {
     name: string;
     degree_class: string | null;
     degree_type: Database["public"]["Enums"]["degree_type"];
-    university: { name: string; official_website: string | null; country: { iso_code: string; name: string } };
+    status: Database["public"]["Enums"]["programme_status"];
+    official_url: string | null;
+    university: {
+      id: string;
+      name: string;
+      official_website: string | null;
+      is_verified: boolean;
+      country: { id: string; iso_code: string; name: string; is_verified: boolean };
+    };
     cycles: { id: string; academic_year: string; intake_label: string; is_current: boolean }[];
   };
 };
@@ -187,7 +196,8 @@ async function researchOneSource(
         .update({ last_checked_at: now, last_successful_check_at: now, last_check_status: "SUCCESS", last_error: null })
         .eq("id", source.id);
       await finishRun({ status: "SUCCEEDED", content_changed: false, fetch_method: page.method });
-      return { ...base, status: "UNCHANGED", changes: 0, detail: `No change (${page.method})` };
+      const verified = await verifyListing(db, source, page.title, page.text);
+      return { ...base, status: "UNCHANGED", changes: 0, detail: `No change (${page.method})${verified ? ", listing verified" : ""}` };
     }
 
     const snapshot = await saveSnapshot(db, source.id, hash, page);
@@ -356,6 +366,7 @@ async function researchOneSource(
       summary: summary as unknown as Json,
     });
 
+    const verified = await verifyListing(db, source, page.title, page.text);
     const parts = [
       `${extraction.facts.length} found`,
       `${changes} new/changed`,
@@ -364,6 +375,7 @@ async function researchOneSource(
       summary.discovered.length ? `${summary.discovered.length} links added` : null,
       summary.errors.length ? `${summary.errors.length} not saved: ${summary.errors.join("; ")}` : null,
       extraction.pageRelevant ? null : "page not relevant",
+      verified ? "listing verified" : null,
     ].filter(Boolean);
     return { ...base, status: "UPDATED", changes, detail: `${parts.join(", ")} (${page.method})` };
   } catch (error) {
@@ -375,12 +387,35 @@ async function researchOneSource(
 }
 
 /**
+ * Marks an unverified programme ACTIVE once its own official page, just read
+ * successfully, names it in its title or text; its university and country
+ * (unverified when a user added them) are then verified too. Returns true when
+ * the programme changed.
+ */
+async function verifyListing(db: Db, source: SourceRow, pageTitle: string, pageText: string): Promise<boolean> {
+  const programme = source.programme;
+  if (!isOwnPage(source, programme.official_url)) return false;
+  if (!pageNamesProgramme(programme.name, `${pageTitle}\n${pageText}`)) return false;
+  const university = programme.university;
+  if (!university.is_verified) await db.from("universities").update({ is_verified: true }).eq("id", university.id);
+  if (!university.country.is_verified) await db.from("countries").update({ is_verified: true }).eq("id", university.country.id);
+  if (programme.status !== "UNVERIFIED") return false;
+  // Filtered on status again, so a programme an admin set NOT_OFFERED or DISCONTINUED meanwhile is left alone.
+  const { data } = await db.from("programmes").update({ status: "ACTIVE" }).eq("id", programme.id).eq("status", "UNVERIFIED").select("id");
+  return (data?.length ?? 0) > 0;
+}
+
+/**
  * CONFIRMED needs the quote on the page and a stated year; a recurring rule without a year is
  * ESTIMATED; the page saying it is not published yet is UNANNOUNCED (also only with the quote).
  */
-export function statusFor(fact: Pick<ExtractedFact, "quote" | "year_stated"> & { unannounced?: boolean }, pageText: string): FactStatus {
+export function statusFor(
+  fact: Pick<ExtractedFact, "quote" | "year_stated"> & { unannounced?: boolean; value?: string },
+  pageText: string,
+): FactStatus {
   if (!quoteAppearsIn(fact.quote, pageText)) return "UNVERIFIED";
-  if (fact.unannounced) return "UNANNOUNCED";
+  // The prompt's wording for unannounced values; trusted even when the model forgets the flag.
+  if (fact.unannounced || /^to be announced\b/i.test(fact.value?.trim() ?? "")) return "UNANNOUNCED";
   return fact.year_stated ? "CONFIRMED" : "ESTIMATED";
 }
 

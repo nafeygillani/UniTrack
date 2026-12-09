@@ -366,9 +366,10 @@
               "degree": "Laurea Magistrale",
               "degree_class": "LM-40",
               "fields": ["Data Science", "Statistics"],
-              "official_url": "https://www.master-sds.unito.it/",
+              "official_url": "https://en.unito.it/studying-unito/programs/degree-programs/stochastics-and-data-science",
               "sources": [
                 { "url": "https://apply.unito.it/en_GB/courses/course/384-stochastics-and-data-science", "type": "APPLICATION_PORTAL", "label": "Apply@UniTo course page" },
+                { "url": "https://www.master-sds.unito.it/", "type": "PROGRAMME_PAGE", "label": "Programme website" },
                 { "url": "https://www.master-sds.unito.it/go/admissions", "type": "ADMISSIONS_PAGE", "label": "Admissions" }
               ]
             }

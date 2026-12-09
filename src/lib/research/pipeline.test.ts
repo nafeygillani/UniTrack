@@ -20,6 +20,12 @@ describe("statusFor", () => {
     expect(statusFor({ quote: "Dates will follow.", year_stated: true, unannounced: true }, PAGE)).toBe("UNVERIFIED");
   });
 
+  it("treats a \"To be announced\" value as unannounced even without the flag", () => {
+    const quote = "The application period for 2027/28 will be announced in March.";
+    expect(statusFor({ quote, year_stated: true, value: "To be announced (expected in March)" }, PAGE)).toBe("UNANNOUNCED");
+    expect(statusFor({ quote, year_stated: false, value: "Announced in March each year" }, PAGE)).toBe("ESTIMATED");
+  });
+
   it("leaves a fact unverified when its quote is not on the page", () => {
     expect(statusFor({ quote: "Applications close on 1 March 2027.", year_stated: true }, PAGE)).toBe("UNVERIFIED");
     expect(statusFor({ quote: null, year_stated: true }, PAGE)).toBe("UNVERIFIED");

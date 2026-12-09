@@ -6,6 +6,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageSkeleton } from "@/components/catalogue-skeletons";
 import { PageHeader } from "@/components/page-header";
 import { ProgrammeMeta } from "@/components/programme-meta";
+import { UNVERIFIED_TITLES, UnverifiedBadge } from "@/components/unverified-badge";
 import { TrackButton } from "@/components/track-button";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -38,6 +39,7 @@ async function UniversityContent({ isoCode, slug }: { isoCode: string; slug: str
       />
       <PageHeader
         title={uni.name}
+        badge={uni.isVerified ? null : <UnverifiedBadge title={UNVERIFIED_TITLES.university} />}
         description={uni.description ?? `${uni.city ?? uni.country.name} · ${uni.programmes.length} programmes`}
         actions={
           uni.officialWebsite ? (
