@@ -20,7 +20,7 @@ export default function LoginPage() {
           <CardHeader>
             <CardTitle>Sign in</CardTitle>
             <CardDescription>
-              We&apos;ll email you a one-time link. No password needed.
+              Continue with Google, or get a one-time link by email. No password needed.
             </CardDescription>
           </CardHeader>
           <CardContent>

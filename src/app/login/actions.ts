@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import { z } from "zod";
 import { safeNextPath } from "@/lib/auth/routes";
 import { createClient } from "@/lib/supabase/server";
@@ -55,4 +56,19 @@ export async function sendMagicLink(
   }
 
   return { status: "sent", email };
+}
+
+/** Starts Google sign-in: Supabase sends the user to Google and back to /auth/callback. */
+export async function signInWithGoogle(formData: FormData): Promise<void> {
+  const next = safeNextPath(typeof formData.get("next") === "string" ? (formData.get("next") as string) : undefined);
+  const callback = new URL("/auth/callback", await requestOrigin());
+  callback.searchParams.set("next", next);
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: callback.toString() } });
+  if (error || !data.url) {
+    console.error("signInWithOAuth failed", { status: error?.status, code: error?.code });
+    redirect(`/login?error=google_failed&next=${encodeURIComponent(next)}`);
+  }
+  redirect(data.url);
 }
