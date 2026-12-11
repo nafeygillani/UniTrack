@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { CompassIcon, ListChecksIcon } from "lucide-react";
+import { EligibilityBadge } from "@/components/eligibility-badge";
 import { EmptyState, PageHeader } from "@/components/page-header";
 import { StatusBadge } from "@/components/status-badge";
 import { TrackButton } from "@/components/track-button";
@@ -12,6 +13,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDate } from "@/lib/catalogue/facts";
 import { listTrackedProgrammes, type TrackedProgramme } from "@/lib/catalogue/queries";
+import { getEligibilityOverview, type EligibilityOverviewItem } from "@/lib/eligibility/queries";
 
 export const metadata = { title: "My Tracker" };
 
@@ -30,7 +32,7 @@ export default function TrackerPage() {
 }
 
 async function TrackerContent() {
-  const programmes = await listTrackedProgrammes();
+  const [programmes, eligibility] = await Promise.all([listTrackedProgrammes(), getEligibilityOverview()]);
   if (programmes.length === 0) {
     return (
       <EmptyState
@@ -57,6 +59,7 @@ async function TrackerContent() {
               <TableHead className="pl-4">Programme</TableHead>
               <TableHead>Country</TableHead>
               <TableHead>Non-EU deadline</TableHead>
+              <TableHead>Eligibility</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Last checked</TableHead>
               <TableHead className="pr-4 text-right">
@@ -76,6 +79,9 @@ async function TrackerContent() {
                 <TableCell>{p.countryName}</TableCell>
                 <TableCell className="max-w-72 whitespace-normal">
                   <Deadline programme={p} />
+                </TableCell>
+                <TableCell>
+                  <Eligibility value={eligibility.get(p.programmeId)} />
                 </TableCell>
                 <TableCell>
                   <TrackingStatusSelect programmeId={p.programmeId} programmeName={p.name} status={p.trackingStatus} />
@@ -112,6 +118,10 @@ async function TrackerContent() {
                 <p className="text-xs text-muted-foreground">Non-EU deadline</p>
                 <Deadline programme={p} />
               </div>
+              <div>
+                <p className="text-xs text-muted-foreground">Eligibility</p>
+                <Eligibility value={eligibility.get(p.programmeId)} />
+              </div>
               <div className="flex items-center justify-between gap-2">
                 <TrackingStatusSelect programmeId={p.programmeId} programmeName={p.name} status={p.trackingStatus} />
                 <span className="text-xs text-muted-foreground">
@@ -124,6 +134,12 @@ async function TrackerContent() {
       </div>
     </>
   );
+}
+
+function Eligibility({ value }: { value: EligibilityOverviewItem | undefined }) {
+  if (value?.checking) return <span className="text-xs text-muted-foreground">Checking…</span>;
+  if (!value?.overall) return <span className="text-xs text-muted-foreground italic">Not checked yet</span>;
+  return <EligibilityBadge status={value.overall} />;
 }
 
 function Deadline({ programme }: { programme: TrackedProgramme }) {

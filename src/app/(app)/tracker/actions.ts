@@ -2,6 +2,7 @@
 
 import { refresh } from "next/cache";
 import { z } from "zod";
+import { requestEligibilityCheck } from "@/lib/eligibility/request";
 import { createClient } from "@/lib/supabase/server";
 
 export type TrackingActionResult = { ok: true } | { ok: false; message: string };
@@ -26,6 +27,7 @@ export async function trackProgramme(programmeId: string): Promise<TrackingActio
     .from("user_programmes")
     .upsert({ user_id: userId, programme_id: id.data }, { onConflict: "user_id,programme_id", ignoreDuplicates: true });
   if (error) return { ok: false, message: "Could not add the programme. Please try again." };
+  await requestEligibilityCheck(userId, id.data);
   refresh();
   return { ok: true };
 }
@@ -59,6 +61,18 @@ export async function setTrackingStatus(programmeId: string, status: string): Pr
     .eq("user_id", userId)
     .eq("programme_id", id.data);
   if (error) return { ok: false, message: "Could not update the status. Please try again." };
+  refresh();
+  return { ok: true };
+}
+
+/** Check (or re-check) eligibility for one programme, tracked or not. */
+export async function requestEligibility(programmeId: string): Promise<TrackingActionResult> {
+  const id = ProgrammeId.safeParse(programmeId);
+  if (!id.success) return { ok: false, message: "Unknown programme." };
+  const { userId } = await signedInUserId();
+  if (!userId) return { ok: false, message: "Please sign in again." };
+  const ok = await requestEligibilityCheck(userId, id.data);
+  if (!ok) return { ok: false, message: "Could not start the check. Please try again later." };
   refresh();
   return { ok: true };
 }

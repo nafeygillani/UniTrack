@@ -2,6 +2,7 @@ import { logger, schedules, task } from "@trigger.dev/sdk";
 import { createDeepseekChat } from "../lib/ai/deepseek";
 import { researchSources, type SourceOutcome } from "../lib/research/pipeline";
 import { createServiceClient } from "../lib/research/service-client";
+import { dailyEligibility } from "./eligibility";
 import { dailyReports } from "./reports";
 
 export type ResearchPayload = {
@@ -108,6 +109,8 @@ export const dailyResearch = schedules.task({
     logger.info("Daily research finished", totals);
     // Alerts and reports use whatever was checked, even if some universities failed.
     await dailyReports.trigger(undefined, { idempotencyKey: `daily-reports-${new Date().toISOString().slice(0, 10)}` });
+    // Requirements may have changed: re-check eligibility (rules are only re-read for changed requirements).
+    await dailyEligibility.trigger(undefined, { idempotencyKey: `daily-eligibility-${new Date().toISOString().slice(0, 10)}` });
     // A whole university run failing (not just a page) is worth an alert.
     if (totals.runsFailed > 0) throw new Error(`${totals.runsFailed} of ${totals.universities} university runs failed`);
     return totals;
