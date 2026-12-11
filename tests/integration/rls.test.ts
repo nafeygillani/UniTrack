@@ -452,3 +452,35 @@ describe("eligibility", () => {
     expect(after.data).toEqual([{ overall: "MEETS" }]);
   });
 });
+
+describe("sign-in activity", () => {
+  let adminUser: { id: string; client: Client };
+
+  beforeAll(async () => {
+    adminUser = await makeUser("admin");
+    const role = await admin.from("profiles").update({ role: "admin" }).eq("id", adminUser.id);
+    if (role.error) throw role.error;
+    const events = await admin.from("sign_in_events").insert([
+      { user_id: a.id, ip: "203.0.113.7", user_agent: "test", method: "google" },
+      { user_id: b.id, ip: "198.51.100.9", user_agent: "test", method: "email" },
+    ]);
+    if (events.error) throw events.error;
+  });
+
+  it("lets admins read every account's sign-ins", async () => {
+    const { data } = await adminUser.client.from("sign_in_events").select("ip").in("user_id", [a.id, b.id]).order("ip");
+    expect(data).toEqual([{ ip: "198.51.100.9" }, { ip: "203.0.113.7" }]);
+  });
+
+  it("hides sign-ins from other users, even their own", async () => {
+    const own = await a.client.from("sign_in_events").select("id");
+    expect(own.data).toEqual([]);
+  });
+
+  it("never lets users write sign-ins", async () => {
+    const insert = await a.client.from("sign_in_events").insert({ user_id: a.id, ip: "192.0.2.1" });
+    expect(insert.error).not.toBeNull();
+    const forged = await adminUser.client.from("sign_in_events").insert({ user_id: adminUser.id, ip: "192.0.2.1" });
+    expect(forged.error).not.toBeNull();
+  });
+});
