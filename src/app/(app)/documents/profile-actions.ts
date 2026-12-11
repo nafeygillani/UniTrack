@@ -1,6 +1,7 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { requestEligibilityCheck } from "@/lib/eligibility/request";
 import { createClient } from "@/lib/supabase/server";
 import { ProfileFormSchema, toSavePayload } from "@/lib/documents/profile-form";
 import type { Json } from "@/lib/supabase/database.types";
@@ -21,6 +22,9 @@ export async function saveProfile(values: unknown): Promise<SaveProfileResult> {
     console.error("save_academic_profile failed", error.message);
     return { ok: false, message: "Could not save the profile. Please check the values and try again." };
   }
+  const { data } = await supabase.auth.getClaims();
+  // A new profile version changes every result.
+  if (data?.claims?.sub) await requestEligibilityCheck(data.claims.sub);
   refresh();
   return { ok: true };
 }

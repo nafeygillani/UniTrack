@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CalendarClockIcon, ExternalLinkIcon, InfoIcon } from "lucide-react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageSkeleton } from "@/components/catalogue-skeletons";
+import { EligibilityCard } from "@/components/eligibility-card";
 import { PageHeader } from "@/components/page-header";
 import { ProgrammeMeta } from "@/components/programme-meta";
 import { StatusBadge } from "@/components/status-badge";
@@ -10,6 +11,7 @@ import { TrackButton } from "@/components/track-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   buildFactSections,
   formatDate,
@@ -18,6 +20,7 @@ import {
   type FactView,
 } from "@/lib/catalogue/facts";
 import { getProgrammeDetail, type ProgrammeDetail, type SourceView } from "@/lib/catalogue/queries";
+import { getEligibility } from "@/lib/eligibility/queries";
 
 export const metadata = { title: "Programme" };
 
@@ -111,6 +114,10 @@ async function ProgrammeContent({
         </Card>
       ) : null}
 
+      <Suspense fallback={<Skeleton className="h-40 w-full rounded-xl" />}>
+        <ProgrammeEligibility programmeId={p.id} />
+      </Suspense>
+
       {p.currentCycle ? (
         <div className="space-y-4">
           <h2 className="text-lg font-semibold">
@@ -139,6 +146,10 @@ async function ProgrammeContent({
       <SourcesCard sources={p.sources} />
     </>
   );
+}
+
+async function ProgrammeEligibility({ programmeId }: { programmeId: string }) {
+  return <EligibilityCard programmeId={programmeId} eligibility={await getEligibility(programmeId)} />;
 }
 
 function UnannouncedNotice({ cycle, previous }: { cycle: string; previous: string | null }) {

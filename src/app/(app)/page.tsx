@@ -1,13 +1,16 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { CalendarClockIcon, CompassIcon } from "lucide-react";
+import { EligibilityBadge } from "@/components/eligibility-badge";
 import { EmptyState, PageHeader } from "@/components/page-header";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { formatDate } from "@/lib/catalogue/facts";
-import { getDashboardCounts } from "@/lib/catalogue/queries";
+import { getDashboardCounts, listTrackedProgrammes } from "@/lib/catalogue/queries";
+import { CHECK_STATUSES } from "@/lib/eligibility/checks";
+import { getEligibilityOverview } from "@/lib/eligibility/queries";
 import { getUpcomingForTracked, listNotifications } from "@/lib/reports/queries";
 import { VERIFICATION_DESCRIPTIONS, VERIFICATION_STATUSES } from "@/lib/domain/verification";
 
@@ -34,6 +37,10 @@ export default function DashboardPage() {
           <LatestCard />
         </Suspense>
       </div>
+
+      <Suspense fallback={<Skeleton className="h-40 w-full rounded-xl" />}>
+        <EligibilitySummary />
+      </Suspense>
 
       <Card>
         <CardHeader>
@@ -94,6 +101,47 @@ async function Overview() {
         />
       ) : null}
     </div>
+  );
+}
+
+async function EligibilitySummary() {
+  const [programmes, eligibility] = await Promise.all([listTrackedProgrammes(), getEligibilityOverview()]);
+  const active = programmes.filter((p) => p.trackingStatus !== "ARCHIVED");
+  if (active.length === 0) return null;
+  const rank = (id: string) => {
+    const overall = eligibility.get(id)?.overall;
+    return overall ? CHECK_STATUSES.indexOf(overall) : -1;
+  };
+  const sorted = [...active].sort((a, b) => rank(b.programmeId) - rank(a.programmeId));
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Your eligibility</CardTitle>
+        <CardDescription>Tracked programmes checked against your confirmed profile. Open a programme to see each requirement.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <ul className="divide-y">
+          {sorted.map((p) => {
+            const e = eligibility.get(p.programmeId);
+            return (
+              <li key={p.programmeId} className="flex flex-wrap items-center justify-between gap-2 py-2 first:pt-0 last:pb-0">
+                <Link href={p.href} className="min-w-0 text-sm hover:underline underline-offset-4">
+                  <span className="font-medium">{p.name}</span>
+                  <span className="text-muted-foreground"> · {p.universityName}</span>
+                </Link>
+                {e?.checking ? (
+                  <span className="text-xs text-muted-foreground">Checking…</span>
+                ) : e?.overall ? (
+                  <EligibilityBadge status={e.overall} />
+                ) : (
+                  <span className="text-xs text-muted-foreground italic">Not checked yet</span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </CardContent>
+    </Card>
   );
 }
 

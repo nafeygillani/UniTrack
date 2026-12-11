@@ -413,3 +413,42 @@ describe("documents and academic profile", () => {
     expect(error).not.toBeNull();
   });
 });
+
+describe("eligibility", () => {
+  let rulesId = "";
+
+  beforeAll(async () => {
+    const rules = await admin
+      .from("requirement_rules")
+      .insert({ programme_id: programmeId, input_hash: `test-${run}`, fact_ids: [], parser_version: "test", rules: [] })
+      .select("id")
+      .single();
+    if (rules.error) throw rules.error;
+    rulesId = rules.data.id;
+    const evaluation = await admin.from("eligibility_evaluations").insert({ user_id: a.id, programme_id: programmeId, rules_id: rulesId, overall: "MEETS", results: { results: [] } });
+    if (evaluation.error) throw evaluation.error;
+  });
+
+  it("lets signed-in users read requirement rules but not write them", async () => {
+    const read = await b.client.from("requirement_rules").select("id").eq("id", rulesId);
+    expect(read.data).toEqual([{ id: rulesId }]);
+    const write = await b.client.from("requirement_rules").insert({ programme_id: programmeId, input_hash: `x-${run}`, fact_ids: [], parser_version: "x", rules: [] });
+    expect(write.error).not.toBeNull();
+  });
+
+  it("shows each user only their own evaluations", async () => {
+    const own = await a.client.from("eligibility_evaluations").select("overall").eq("programme_id", programmeId);
+    expect(own.data).toEqual([{ overall: "MEETS" }]);
+    const other = await b.client.from("eligibility_evaluations").select("id").eq("programme_id", programmeId);
+    expect(other.data).toEqual([]);
+  });
+
+  it("never lets users write evaluations, even their own", async () => {
+    const insert = await b.client.from("eligibility_evaluations").insert({ user_id: b.id, programme_id: programmeId, overall: "MEETS" });
+    expect(insert.error).not.toBeNull();
+    await a.client.from("eligibility_evaluations").update({ overall: "DOES_NOT_MEET" }).eq("programme_id", programmeId);
+    await a.client.from("eligibility_evaluations").delete().eq("programme_id", programmeId);
+    const after = await admin.from("eligibility_evaluations").select("overall").eq("user_id", a.id).eq("programme_id", programmeId);
+    expect(after.data).toEqual([{ overall: "MEETS" }]);
+  });
+});

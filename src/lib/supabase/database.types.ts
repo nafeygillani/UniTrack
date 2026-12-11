@@ -415,6 +415,71 @@ export type Database = {
         }
         Relationships: []
       }
+      eligibility_evaluations: {
+        Row: {
+          engine_version: string | null
+          error: string | null
+          evaluated_at: string | null
+          id: string
+          overall: Database["public"]["Enums"]["eligibility_status"] | null
+          profile_id: string | null
+          programme_id: string
+          requested_at: string
+          results: NonNullable<Json>
+          rules_id: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          engine_version?: string | null
+          error?: string | null
+          evaluated_at?: string | null
+          id?: string
+          overall?: Database["public"]["Enums"]["eligibility_status"] | null
+          profile_id?: string | null
+          programme_id: string
+          requested_at?: string
+          results?: NonNullable<Json>
+          rules_id?: string | null
+          user_id: string
+        }
+        Update: {
+          engine_version?: string | null
+          error?: string | null
+          evaluated_at?: string | null
+          id?: string
+          overall?: Database["public"]["Enums"]["eligibility_status"] | null
+          profile_id?: string | null
+          programme_id?: string
+          requested_at?: string
+          results?: NonNullable<Json>
+          rules_id?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "eligibility_evaluations_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "academic_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "eligibility_evaluations_programme_id_fkey"
+            columns: ["programme_id"]
+            isOneToOne: false
+            referencedRelation: "programmes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "eligibility_evaluations_rules_id_fkey"
+            columns: ["rules_id"]
+            isOneToOne: false
+            referencedRelation: "requirement_rules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       english_tests: {
         Row: {
           id: string
@@ -789,6 +854,45 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      requirement_rules: {
+        Row: {
+          created_at: string
+          fact_ids: string[]
+          id: string
+          input_hash: string
+          parser_version: string
+          programme_id: string
+          rules: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          fact_ids: string[]
+          id?: string
+          input_hash: string
+          parser_version: string
+          programme_id: string
+          rules: NonNullable<Json>
+        }
+        Update: {
+          created_at?: string
+          fact_ids?: string[]
+          id?: string
+          input_hash?: string
+          parser_version?: string
+          programme_id?: string
+          rules?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "requirement_rules_programme_id_fkey"
+            columns: ["programme_id"]
+            isOneToOne: false
+            referencedRelation: "programmes"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       source_snapshots: {
         Row: {
@@ -1183,6 +1287,14 @@ export type Database = {
         | "CV"
         | "RECOMMENDATION"
         | "OTHER"
+      eligibility_status:
+        | "MEETS"
+        | "LIKELY_MEETS"
+        | "REQUIRES_VERIFICATION"
+        | "INFORMATION_UNAVAILABLE"
+        | "NEEDS_YOUR_INFO"
+        | "LIKELY_DOES_NOT_MEET"
+        | "DOES_NOT_MEET"
       english_test_type:
         | "IELTS"
         | "TOEFL_IBT"
@@ -1380,6 +1492,15 @@ export const Constants = {
         "CV",
         "RECOMMENDATION",
         "OTHER",
+      ],
+      eligibility_status: [
+        "MEETS",
+        "LIKELY_MEETS",
+        "REQUIRES_VERIFICATION",
+        "INFORMATION_UNAVAILABLE",
+        "NEEDS_YOUR_INFO",
+        "LIKELY_DOES_NOT_MEET",
+        "DOES_NOT_MEET",
       ],
       english_test_type: [
         "IELTS",
