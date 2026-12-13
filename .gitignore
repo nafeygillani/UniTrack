@@ -45,3 +45,6 @@ next-env.d.ts
 
 # Trigger.dev build output
 .trigger
+
+# Local editor/agent config
+.claude/
